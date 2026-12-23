@@ -179,16 +179,16 @@ export function RfPcbPage() {
       >
         <p className="body">
           This is the lock-side receiver for theBetterKey V2. It listens for the fob over a 2.4 GHz
-          radio, runs off the two-cell battery pack, and drives the worm-gear motor that turns the
-          deadbolt. The whole circuit had to fit on a 64 × 21 mm strip so it can live inside the
-          enclosure next to the batteries and motor.
+          radio, runs off two CR123A cells, and drives the worm-gear motor that turns the deadbolt.
+          The first layout was a 64 × 21 mm strip with the battery pack wired in separately. This one
+          is a 62 × 62 mm U that carries both battery holders and leaves the middle open for the motor.
         </p>
         <Facts items={[
-          ['Board', '64 × 21 mm, 4 layers, 42 parts'],
-          ['Radio', 'Raytac AN54LV-15 module (Nordic nRF54L15) with an integrated antenna'],
-          ['Power', '2S CR123A pack, fuse, reverse-polarity diode and TVS, TI TPS629203 buck to 3.0 V'],
-          ['Motor', 'TI DRV8214 driver for the 6 V worm-gear motor'],
-          ['Status', 'Schematic and layout done in KiCad 9 with zero DRC and ERC errors. Not fabricated or tested yet.'],
+          ['Board', '62 × 62 mm, 4 layers, 49 fitted parts'],
+          ['Radio', 'Ebyte E73-2G4M08S1C module (Nordic nRF52840) with an integrated antenna'],
+          ['Power', 'Two CR123A cells in series, fuse, reverse-polarity diode and TI LM73100 controlled startup, then a TI TPS629203 buck to 3.3 V'],
+          ['Motor', 'TI DRV8213 driver with stall detection for the 6 V worm-gear motor'],
+          ['Status', 'Schematic and layout done in KiCad 9 with zero DRC and ERC errors. In pre-fabrication review; not built or tested yet.'],
           ['Part of', <a href={projectBySlug.betterkey.href}>theBetterKey <Arrow /></a>],
         ]} />
       </ProjectHead>
@@ -197,13 +197,13 @@ export function RfPcbPage() {
         className="figure-lead"
         image={media.pcb3d}
         sizes="(max-width: 900px) 100vw, 1320px"
-        alt="3D view of the routed 64 by 21 millimetre board at an angle: protection diodes and battery input on the left, the radio module's pads at the top centre, the motor driver and bulk capacitor on the right"
+        alt="3D render of the U-shaped 62 by 62 millimetre board at an angle: radio module pads at the top left, power and motor electronics across the top right, and two battery positions running down either side of the motor opening"
         label="Routed board · 3D"
-        caption="Battery input and protection on the left, the radio module's pads at the top centre, the motor driver and bulk capacitor on the right."
+        caption="Radio at the top left, power and motor electronics along the top right, and a battery position on each side of the motor opening. The radio module, inductor and battery holders have no 3D models yet, so they show as bare pads."
         eager
       />
 
-      <p className="story-note mono">How it went, in order</p>
+      <p className="story-note mono">How it works, in order</p>
 
       <Chapter
         stage="01 · Schematic"
@@ -214,76 +214,78 @@ export function RfPcbPage() {
           <Figure
             image={media.pcbBlock}
             sizes="(max-width: 900px) 100vw, 1320px"
-            alt="Block diagram: the off-board 2S CR123A pack feeds a protection block, then the battery rail splits to a 3.0 V buck converter powering the radio and MCU, a battery-sense divider into the MCU's ADC, and the DRV8214 motor driver for the 6 V worm-gear motor. SWD pads connect to the MCU, which controls the motor driver."
+            alt="Block diagram: two CR123A cells feed a protection block, then the battery rail splits to a 3.3 V buck converter powering the radio and MCU, a battery-sense divider into the MCU's ADC, the DRV8213 motor driver for the 6 V worm-gear motor, and a brake dump circuit. SWD pads connect to the MCU, which controls the motor driver."
             label="Block diagram"
-            caption="How power and signals move through the board. Dashed boxes are off-board."
+            caption="How power and signals move through the board. The dashed box is off-board."
           />
           <Figure
             image={media.pcbSchematic}
             zoomable
             sizes="(max-width: 900px) 100vw, 1320px"
-            alt="Schematic sheet for the radio module, SWD programming pads and battery-voltage divider"
-            label="Schematic · sheet 2 of 3"
-            caption="The radio module with its programming pads, decoupling and battery-voltage measurement. The other two sheets cover power protection and the motor driver."
+            alt="Schematic sheet for the nRF52840 radio module, SWD programming pads, battery-voltage divider and test LED"
+            label="Schematic · radio and programming"
+            caption="The radio module with its programming pads, decoupling and battery-voltage measurement. The pads are mapped for programming from a Nordic nRF54L15 development kit."
           />
           </>
         }
       >
         <p>
-          The circuit is split into three sheets: power and protection, the radio module with its
-          programming pads and battery measurement, and the motor driver. Every part in the BOM has an
-          exact orderable part number and a reason it was chosen. KiCad's electrical rules check
-          finishes with zero errors and zero warnings.
+          The circuit is split into four sheets: battery and 3.3 V regulation, the radio module with
+          its programming pads, the motor driver, and power protection.
+        </p>
+        <p>
+          A motor can push energy back into the supply when it stops, and these cells are not
+          rechargeable. The input diode blocks that current from reaching them, and a separate
+          detector switches in a 7.5 Ω resistor to burn it off if the motor rail climbs to about 7.9 V.
         </p>
       </Chapter>
 
       <Chapter
         stage="02 · Placement"
-        title="Fit it to the enclosure before routing anything"
+        title="Build the board around the motor and batteries"
         wide
         media={
           <Figure
             image={media.pcbPlacement}
             sizes="(max-width: 900px) 100vw, 1320px"
-            alt="Component outlines and pads placed on the 64 by 21 millimetre board with no traces yet"
-            label="Placement study · 64 × 21 mm"
-            caption="Parts placed, no traces. Battery input and protection on the left, power conversion next, the radio module at the top edge, the motor driver and its output on the right."
+            alt="Component outlines and pads on the U-shaped board with no traces, showing the electronics across the top and pads for a battery holder on each leg"
+            label="Placement · 62 × 62 mm"
+            caption="Parts only, no traces. The electronics sit across the top, with a battery holder on each leg."
           />
         }
       >
         <p>
-          I tried placements at 60 × 20 mm and 64 × 21 mm before routing a single trace. The order
-          follows the current: battery in and protection on the left, the buck converter next, the
-          radio in the middle against the top edge so its antenna has open space, and the motor
-          driver beside the motor connector on the right. The six SWD pads sit in the middle so a
-          pogo-pin fixture can reach them.
+          The outline follows the enclosure: one cell on each side and the motor between them. That
+          leaves a band across the top for the electronics. The radio goes in the top-left corner so
+          its antenna sits at the board edge, away from the motor supply parts on the right. The motor
+          pads are at the top of the opening, and six SWD pads sit beside the radio for a pogo-pin
+          fixture.
         </p>
       </Chapter>
 
       <Chapter
         stage="03 · Routing"
-        title="Route the sensitive parts by hand"
+        title="Keep the noisy and high-current paths short"
         wide
         media={
           <Figure
             image={media.pcbLayout}
             zoomable
             sizes="(max-width: 900px) 100vw, 1320px"
-            alt="The routed board in the KiCad PCB editor, with red top-layer traces, part outlines and labels"
-            label="Routed layout · KiCad"
-            caption="The finished layout in the KiCad editor, top-layer copper in red. The keep-out at the top is marked for the antenna."
+            alt="Top copper layer of the routed board in red, inside the U-shaped board outline"
+            label="Routed layout · top copper"
+            caption="The top copper layer, exported from KiCad. The empty area at the top left is the antenna keep-out."
           />
         }
       >
         <p>
-          The buck converter's switch node is the noisiest net on the board, so I rotated the
-          regulator and moved the inductor until that connection was a single 2.56 mm top-layer
-          trace with no via. The motor driver's supply capacitor moved right next to its pin, and the
-          battery and motor nets use a wider 0.40 mm class.
+          The buck converter's switch node is the noisiest net on the board, so it stays on the top
+          layer, about 4 mm long, with no vias. The motor outputs run mostly at 0.8 mm wide, while
+          most logic signals use 0.15 to 0.2 mm.
         </p>
         <p>
-          With those set, I used Freerouting for the remaining signal traces and checked the result
-          in KiCad: 0.15 mm clearance, 0.18 mm signal width, 0.6 / 0.3 mm vias.
+          Sixteen vias land inside solder pads, which can pull solder away during assembly. Those need
+          to be filled and capped by the fabricator, so that requirement goes out with the order files.
         </p>
       </Chapter>
 
@@ -295,46 +297,33 @@ export function RfPcbPage() {
           <Figure
             image={media.pcbGround}
             sizes="(max-width: 900px) 100vw, 1320px"
-            alt="The first inner layer as one continuous ground fill, with a rectangular cut-out at the top centre under the antenna"
+            alt="The first inner layer as one continuous ground fill in the shape of the board, with a rectangular cut-out at the top left under the antenna"
             label="Inner layer 1 · ground plane"
-            caption="One continuous ground plane under everything, with the antenna keep-out cut out at the top. Every via passes through it."
+            caption="One continuous ground plane, with the antenna keep-out cut from the top-left corner."
           />
         }
       >
         <p>
-          The first inner layer is a solid ground plane, which gives every signal a short return path.
-          Under the module's antenna, a keep-out area blocks traces, vias and copper pours on all four
-          layers. What still has to be checked is the antenna's clearance from the batteries,
-          enclosure and the metal of the lock once everything is assembled.
+          The first inner layer is a solid ground plane with no traces on it, which gives signals a
+          short return path. Under the module's antenna, a keep-out area blocks copper on all four
+          layers. What still has to be checked is how the batteries, enclosure and the metal of the
+          lock affect the radio once everything is assembled.
         </p>
       </Chapter>
 
-      <Chapter
-        stage="05 · Checks"
-        title="Zero errors before anything is ordered"
-        wide
-        media={
-          <Figure
-            image={media.pcbRender}
-            sizes="(max-width: 900px) 100vw, 1320px"
-            alt="KiCad 3D render of the populated board at an angle"
-            label="KiCad 3D render"
-            caption="The radio module and inductor have no 3D models yet, so they show as bare pads."
-          />
-        }
-      >
+      <Chapter stage="05 · Checks" title="Zero errors before anything is ordered">
         <p>
-          KiCad reports zero design-rule violations, zero unconnected pads and zero footprint errors,
-          and the schematic and board match. That proves the files are consistent. It does not prove
-          the board works, which is what the first prototype is for.
+          KiCad reports zero design-rule violations, zero electrical-rule violations and zero
+          unconnected pads, and the schematic and board match. That proves the files are consistent.
+          It does not prove the board works, which is what the first prototype is for.
         </p>
       </Chapter>
 
       <Chapter stage="Next" title="Order it, then test it">
         <p>
-          Mounting holes go in once the enclosure coordinates are fixed, then the fabricator's rules
-          get checked and the first boards get ordered. On the first prototype I'll check motor
-          start-up and stall current, supply transients and radio range through the enclosure.
+          The design is in review before the first boards are ordered. On the first prototype I'll
+          check motor start-up and stall current, what the supply does when the motor stops, and radio
+          range through the enclosure.
         </p>
       </Chapter>
     </ProjectLayout>

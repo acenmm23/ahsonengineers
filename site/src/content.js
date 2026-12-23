@@ -30,19 +30,18 @@ export const media = {
   schematic: photo('ece118-schematic', [2000, 1000], 2000, 1200),
   solderSide: photo('ece118-solder-side', [1400, 800], 1400, 933),
   labOverhead: photo('lab-overhead', [1206, 700], 1206, 1706),
-  // RF receiver PCB: exported from the routed KiCad 9 project with kicad-cli (top-down 3D
-  // render without silkscreen, layer SVGs, the angled render and the schematic sheet).
-  // Full-size sources in media-originals/pcb/.
-  pcb3d: photo('pcb-3d', [980, 640], 980, 336),
-  pcb3dCard: photo('pcb-3d-card', [1280, 760], 1280, 800),
-  pcbLayout: photo('pcb-layout', [1566, 800], 1566, 590),
-  pcbLayoutCard: photo('pcb-layout-card', [1280, 760], 1280, 800),
-  // Drawn from the schematic and BOM; source is media-originals/pcb/pcb-block.html.
-  pcbBlock: photo('pcb-block', [2000, 1000], 2000, 1250),
-  pcbPlacement: photo('pcb-placement', [1600, 800], 1600, 594),
-  pcbGround: photo('pcb-ground', [1600, 800], 1600, 594),
-  pcbRender: photo('pcb-render', [1600, 800], 1600, 846),
-  pcbSchematic: photo('pcb-schematic', [1800, 900], 1800, 1185),
+  // RF receiver PCB (V6 board, nRF52840 + DRV8213): exported from the routed KiCad 9 project
+  // with kicad-cli (3D render, layer SVGs and the schematic sheet).
+  // Full-size sources in media-originals/pcb/receiver-*.
+  pcb3d: photo('receiver-3d', [1800, 900], 1800, 1080),
+  pcb3dCard: photo('receiver-3d-card', [1280, 760], 1280, 800),
+  pcbLayout: photo('receiver-layout', [2000, 1000], 2000, 1500),
+  pcbLayoutCard: photo('receiver-layout-card', [1280, 760], 1280, 800),
+  // Drawn from the schematic and BOM; source is media-originals/pcb/receiver-block.html.
+  pcbBlock: photo('receiver-block', [2000, 1000], 2000, 1250),
+  pcbPlacement: photo('receiver-placement', [1600, 800], 1600, 1200),
+  pcbGround: photo('receiver-ground', [1600, 800], 1600, 1200),
+  pcbSchematic: photo('receiver-schematic', [2400, 1200], 2400, 1697),
 }
 
 // Hero cutout, used as supplied. `cleanup` hides leftover background around the cutout
@@ -81,8 +80,8 @@ export const projects = [
     category: 'RF & Mixed-Signal PCB Design',
     disciplines: ['KiCad', '4-Layer Layout', 'Power & Motor Drive'],
     summary:
-      'The lock-side board for theBetterKey V2: 64 × 21 mm, four layers, a 2.4 GHz nRF54L15 radio module, a 3.0 V buck converter and a motor driver for the deadbolt motor.',
-    status: 'Routed with zero DRC and ERC errors; not yet fabricated.',
+      'The lock-side board for theBetterKey V2: 62 × 62 mm, four layers, a 2.4 GHz nRF52840 radio module, a 3.3 V buck converter, a motor driver with stall detection and both battery holders.',
+    status: 'Routed with zero DRC and ERC errors; in pre-fabrication review.',
     slides: [
       { image: media.pcb3dCard },
       { image: media.pcbLayoutCard },
