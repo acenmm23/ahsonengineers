@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { links, media, portrait, projects } from './content.js'
-import { Header, Contact, Photo, Arrow, LittleLedgerPanel } from './components.jsx'
+import { Header, Contact, Photo, Arrow } from './components.jsx'
 
 // The name is set twice: the real <h1>, and an aria-hidden light copy masked to the
 // portrait's silhouette so "Momin" turns light exactly where it crosses it.
@@ -75,8 +75,9 @@ function Hero() {
             better way.
           </p>
           <p>
-            theBetterKey started with wanting a simpler way to unlock a door. Little Ledger came from
-            watching my mom deal with the paperwork behind her daycare. I like following those
+            <a href={links.betterkey} target="_blank" rel="noreferrer">theBetterKey</a> started when I
+            caught myself clicking my car key at my front door. Littlefolio came from watching my mom
+            deal with the paperwork behind her daycare. I like following those
             problems wherever the solution leads, whether that's CAD, circuits, code, or something
             I haven't learned yet.
           </p>
@@ -171,7 +172,7 @@ function Entry({ project, index }) {
   return (
     <li className="entry" onMouseEnter={on} onMouseLeave={() => setActive(false)} onFocus={on} onBlur={off}>
       <a className="entry-media" href={p.href} tabIndex={-1} aria-hidden="true" ref={mediaRef}>
-        {p.slides ? <Slides slides={p.slides} active={active} /> : <LittleLedgerPanel />}
+        <Slides slides={p.slides} active={active} />
       </a>
       <p className="entry-meta">
         <span className="mono entry-no">{String(index + 1).padStart(2, '0')}</span>
@@ -181,9 +182,16 @@ function Entry({ project, index }) {
       <div className="entry-body">
         <p className="entry-summary">{p.summary}</p>
         <p className="entry-status"><span>Status</span>{p.status}</p>
-        <a className="explore" href={p.href} aria-label={`Explore project: ${p.title}`}>
-          Explore project <Arrow dir="right" />
-        </a>
+        <div className="entry-links">
+          <a className="explore" href={p.href} aria-label={`Explore project: ${p.title}`}>
+            Explore project <Arrow dir="right" />
+          </a>
+          {p.site && (
+            <a className="explore" href={p.site.href} target="_blank" rel="noreferrer">
+              {p.site.label} <Arrow />
+            </a>
+          )}
+        </div>
       </div>
     </li>
   )
@@ -224,7 +232,7 @@ function Journey() {
           </p>
           <p>
             I also have an ongoing collaboration with <a href={links.flux} target="_blank" rel="noreferrer">Flux</a>,
-            a PCB design platform that has supported my electronics and PCB design work and content.
+            a PCB design platform that sponsors my design software and prototype manufacturing.
             This photo was taken in their lab.
           </p>
           <a className="cta" href={links.instagram} target="_blank" rel="noreferrer">

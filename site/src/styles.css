@@ -223,6 +223,7 @@ a:hover .arrow-down { transform: translateY(3px); }
   font-family: var(--display);
 }
 .hero-intro > p + p { margin-top: 14px; }
+.hero-intro p a, .chapter-text > p a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .hero-facts { font-size: 14px; line-height: 1.45; }
 .hero-facts > div { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 10px 0; }
 .hero-facts > div + div { border-top: 1px solid var(--rule); }
@@ -281,7 +282,7 @@ a:hover .arrow-down { transform: translateY(3px); }
 }
 .entry-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1em; }
 .entry-media { position: relative; display: block; overflow: hidden; background: var(--placeholder); }
-.entry-media .ll-panel, .slides img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.slides img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .slides::-webkit-scrollbar { display: none; }
 .slides img { flex: 0 0 100%; scroll-snap-align: start; }
@@ -293,7 +294,7 @@ a:hover .arrow-down { transform: translateY(3px); }
 .entry-summary { max-width: 52ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .entry-status { display: flex; gap: 14px; margin-top: auto; padding-top: 14px; max-width: 52ch; font-size: 14px; line-height: 1.5; }
 .entry-status span { flex: none; width: 52px; color: var(--muted); }
-.entry-body .explore { align-self: flex-start; }
+.entry-links { display: flex; flex-wrap: wrap; column-gap: 28px; }
 .explore {
   display: inline-flex;
   align-items: baseline;
@@ -306,26 +307,6 @@ a:hover .arrow-down { transform: translateY(3px); }
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
 }
-
-/* Little Ledger brand panel (stands in for screenshots) */
-.ll-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  background: #f7f4ee;
-  box-shadow: inset 0 0 0 1px #e6dfd3;
-  color: #663f2f;
-}
-.ll-wordmark {
-  font-family: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
-  font-weight: 700;
-  font-size: clamp(30px, 4vw, 56px);
-  letter-spacing: 0.005em;
-  line-height: 1;
-}
-.ll-tagline { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8a857b; }
 
 /* Creator journey */
 .journey { background: var(--dark); color: var(--on-dark); padding: 128px 0; }
@@ -418,7 +399,7 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
 }
 .chapter-text { margin-top: 16px; }
 .chapter-text > p { max-width: 62ch; font-size: 17px; line-height: 1.65; color: var(--muted); }
-.chapter-text > p + p { margin-top: 14px; }
+.chapter-text > p + p, .chapter-text > ul + p { margin-top: 14px; }
 .chapter-media { grid-column: 2; margin-top: 36px; display: grid; gap: 40px; }
 .chapter-wide .chapter-media { grid-column: 1 / -1; }
 
@@ -428,8 +409,8 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
 .figure-zoom { display: block; cursor: zoom-in; }
 .figure-zoom-link { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
 .figure-video video { width: 100%; max-width: 360px; aspect-ratio: 9 / 16; object-fit: cover; background: var(--dark); }
+.figure-video.is-wide video { max-width: none; aspect-ratio: 16 / 9; }
 .figure-lead { margin: 64px 0 56px; }
-.figure-lead .ll-panel { aspect-ratio: 4 / 1; }
 
 /* Lists of steps or stages: number, name, explanation */
 .steps { margin-top: 20px; border-bottom: 1px solid var(--rule); }
@@ -560,7 +541,7 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
   /* Project cards: compact, one clear block each, separated by a hairline. */
   .entries { row-gap: 0; }
   .entry + .entry { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--rule); }
-  .entry-media .ll-panel, .slides img { aspect-ratio: 3 / 2; }
+  .slides img { aspect-ratio: 3 / 2; }
   .entry-meta { margin-top: 14px; gap: 10px; }
   .entry-category { font-size: 10.5px; letter-spacing: 0.06em; }
   .entry-title { margin-top: 8px; font-size: 30px; }
@@ -600,7 +581,6 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
   .chapter { padding: 28px 0 52px; }
   .chapter-media { margin-top: 24px; }
   .figure-lead { margin: 40px 0 36px; }
-  .figure-lead .ll-panel { aspect-ratio: 16 / 9; }
   .figure-video video { max-width: 100%; }
   .facts > div { grid-template-columns: 92px 1fr; gap: 14px; }
   .steps > li { grid-template-columns: 28px minmax(0, 1fr); }

@@ -8,7 +8,8 @@ export const links = {
   instagram: 'https://www.instagram.com/ahsonmade/',
   linkedin: 'https://www.linkedin.com/in/ahsonmomin',
   betterkey: 'https://thebetterkey.com',
-  littleledger: 'https://littleledger.app',
+  littlefolio: 'https://mylittlefolio.com',
+  littlefolioAppStore: 'https://apps.apple.com/us/app/littlefolio-daycare-app/id6807577244',
   flux: 'https://www.flux.ai',
   // Add when available. Anything left null is not rendered.
   resume: null,
@@ -22,6 +23,7 @@ const photo = (name, widths, width, height) => ({
 })
 
 export const media = {
+  betterkeyV11: photo('betterkey-v11-set', [1640, 800], 1640, 1093),
   betterkeyCad: photo('betterkey-cad', [1440, 800], 1440, 720),
   betterkeyV1V4: photo('betterkey-v1-v4', [1500, 800], 1500, 1000),
   betterkeyPrints: photo('betterkey-prints', [1320, 800], 1320, 700),
@@ -29,6 +31,14 @@ export const media = {
   // Composed from the five schematic figures in the Lab 2 report (originals in media-originals/).
   schematic: photo('ece118-schematic', [2000, 1000], 2000, 1200),
   solderSide: photo('ece118-solder-side', [1400, 800], 1400, 933),
+  // ECE 118 final project; originals in media-originals/robot/.
+  robotField: photo('robot-field', [1600, 800], 1600, 900),
+  robotDrivetrain: photo('robot-drivetrain', [1600, 800], 1600, 1259),
+  robotFeed: photo('robot-feed', [1600, 800], 1600, 1794),
+  robotSolenoid: photo('robot-solenoid', [1600, 800], 1600, 1356),
+  // Littlefolio's own App Store artwork, set side by side. The names in it are sample data.
+  littlefolioCard: photo('littlefolio-card', [1280, 760], 1280, 800),
+  littlefolioScreens: photo('littlefolio-screens', [2000, 1000], 2000, 892),
   labOverhead: photo('lab-overhead', [1206, 700], 1206, 1706),
   // RF receiver PCB (V6 board, nRF52840 + DRV8213): exported from the routed KiCad 9 project
   // with kicad-cli (3D render, layer SVGs and the schematic sheet).
@@ -64,13 +74,14 @@ export const projects = [
     category: 'Hardware Product Development',
     disciplines: ['Mechanical Design', 'Embedded Systems', 'Rapid Prototyping'],
     summary:
-      'A retrofit that lets a dedicated RF key fob operate the deadbolt you already have. Most of the work has been packing a motor, batteries and electronics into a compact enclosure.',
-    status: 'Prototypes built and tested on a rig; compact enclosure in development.',
+      'A retrofit that lets a dedicated RF key fob operate the deadbolt you already have. It started as a big green box on a test rig and is now two custom circuit boards and a much smaller enclosure.',
+    status: 'V1 works on a test rig. V2 boards and enclosure are designed; fabrication is next.',
+    site: { label: 'thebetterkey.com', href: links.betterkey },
     // First slide shows by default; the rest slide in on hover.
     slides: [
-      { image: media.betterkeyPrints },
+      { image: media.betterkeyV11 },
       { image: media.betterkeyV1V4 },
-      { image: media.betterkeyCad },
+      { image: media.betterkeyPrints },
     ],
   },
   {
@@ -89,6 +100,33 @@ export const projects = [
     ],
   },
   {
+    slug: 'robot',
+    href: '/projects/robot/',
+    title: 'Autonomous Robot',
+    category: 'Mechatronics & Mechanical Design',
+    disciplines: ['Onshape', 'Laser Cutting', 'ECE 118'],
+    summary:
+      'A ball-launching robot that finds its opponent by infrared beacon, follows a tape line to its targets and fires on its own. I was mechanical lead on a team of three.',
+    status: 'Finished December 2026; passed its autonomous performance test.',
+    slides: [
+      { image: media.robotField },
+      { image: media.robotFeed },
+      { image: media.robotSolenoid },
+    ],
+  },
+  {
+    slug: 'littlefolio',
+    href: '/projects/littlefolio/',
+    title: 'Littlefolio',
+    category: 'iOS App Development & Product Strategy',
+    disciplines: ['SwiftUI', 'Web Development', 'Customer Discovery'],
+    summary:
+      'An iOS and web app for attendance, billing and records at home daycares. It started with my mom’s daycare and used to be called Little Ledger.',
+    status: 'Live on the web and the App Store.',
+    site: { label: 'mylittlefolio.com', href: links.littlefolio },
+    slides: [{ image: media.littlefolioCard }],
+  },
+  {
     slug: 'ece118',
     href: '/projects/ece118/',
     title: 'Analog Beacon Detector',
@@ -102,17 +140,6 @@ export const projects = [
       { image: media.schematic, contain: true },
       { image: media.solderSide },
     ],
-  },
-  {
-    slug: 'little-ledger',
-    href: '/projects/little-ledger/',
-    title: 'Little Ledger',
-    category: 'iOS App Development & Product Strategy',
-    disciplines: ['SwiftUI', 'Web Development', 'Customer Discovery'],
-    summary:
-      'An iOS and web app for attendance, billing and records at small home daycares, shaped by my mom’s daycare and conversations with other providers.',
-    status: 'In active development.',
-    visual: 'little-ledger',
   },
 ]
 
@@ -131,3 +158,23 @@ export const betterkeyVideos = [
     caption: 'V1 on a wooden test rig, with the electronics still spread across the bench.',
   },
 ]
+
+// Silent clips cut from one recording of the final run.
+export const robotVideos = {
+  opponent: {
+    src: '/media/robot-opponent.mp4',
+    poster: '/media/robot-opponent-poster.jpg',
+    width: 1280,
+    height: 720,
+    label: 'Video · Opponent',
+    caption: 'The robot has found the black opponent box by its beacon and is firing at it. No one is driving.',
+  },
+  tape: {
+    src: '/media/robot-tape.mp4',
+    poster: '/media/robot-tape-poster.jpg',
+    width: 720,
+    height: 1280,
+    label: 'Video · Tape line',
+    caption: 'Following the tape around the edge of the field toward the next tower.',
+  },
+}

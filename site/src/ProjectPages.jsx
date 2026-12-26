@@ -1,5 +1,5 @@
-import { links, media, betterkeyVideos, projects, projectBySlug } from './content.js'
-import { Header, Contact, Figure, Video, Arrow, Facts, LittleLedgerPanel } from './components.jsx'
+import { links, media, betterkeyVideos, robotVideos, projects, projectBySlug } from './content.js'
+import { Header, Contact, Figure, Video, Arrow, Facts } from './components.jsx'
 
 function ProjectHead({ project, lede, children }) {
   const index = projects.indexOf(project) + 1
@@ -71,8 +71,8 @@ export function BetterKeyPage() {
         <Facts items={[
           ['Problem', 'Most smart locks replace the lock and put an app, an account and often a subscription between you and your own door.'],
           ['Approach', 'Keep the existing deadbolt and manual operation. Add a dedicated RF fob and a motor unit that turns the thumbturn.'],
-          ['Status', 'Prototypes built and tested on a rig. The compact V4A3 enclosure is in CAD and still being printed, tested and revised.'],
-          ['More', <a href={links.betterkey} target="_blank" rel="noreferrer">thebetterkey.com <Arrow /></a>],
+          ['Status', 'Prototypes built and tested on a rig. V11 enclosure, key fob and both circuit boards are designed. The boards have not been made yet.'],
+          ['See it', <a href={links.betterkey} target="_blank" rel="noreferrer">thebetterkey.com <Arrow /></a>],
         ]} />
       </ProjectHead>
 
@@ -80,6 +80,36 @@ export function BetterKeyPage() {
 
       <Chapter
         stage="Now"
+        title="A smaller box, and a button for your key"
+        media={
+          <Figure
+            image={media.betterkeyV11}
+            sizes="(max-width: 900px) 100vw, 880px"
+            alt="Render of the V11 lock, a white rounded box, beside two house keys, one with a white fob and one with a black fob"
+            label="CAD render · V11"
+            caption="The V11 enclosure and the key fob, rendered from CAD. The product site has a demo you can turn."
+            eager
+          />
+        }
+      >
+        <p>
+          V1 was built from development boards. V2 replaces them with two boards I designed: a{' '}
+          <a href={projectBySlug['rf-pcb'].href}>four-layer receiver</a> for the lock and a two-layer
+          board for the fob. After they were laid out, I went back through them to bring the cost
+          down, and redesigned the enclosure with manufacturing in mind.
+        </p>
+        <p>
+          The fob fits over the house key you already carry, so the key still works like a key. More
+          than 100 conversations with potential customers shaped this version. They cared most about
+          battery life, size and security.
+        </p>
+        <p>
+          <a href={links.betterkey} target="_blank" rel="noreferrer">Try the demo at thebetterkey.com <Arrow /></a>
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="V4"
         title="Packing everything into one enclosure"
         media={
           <>
@@ -89,17 +119,14 @@ export function BetterKeyPage() {
               sizes="(max-width: 900px) 100vw, 880px"
               alt="CAD model of the V4A3 theBetterKey enclosure in Fusion 360, with two cylindrical batteries side by side under a sliding lid"
               label="CAD model · V4A3"
-              caption="The current design in Fusion 360, with the sliding battery lid partly open."
-              eager
+              caption="An earlier design in Fusion 360, with the sliding battery lid partly open."
             />
           </>
         }
       >
         <p>
-          The latest version is designed around packaging: two CR123A cells under a sliding lid, a
-          removable housing for the motor and a cover for the internal electronics. What you see
-          here is a CAD model. It is still being printed, tested and revised, so it is a design in
-          progress rather than a proven result.
+          V4 was about packaging: two CR123A cells under a sliding lid, a removable housing for the
+          motor and a cover for the electronics.
         </p>
       </Chapter>
 
@@ -160,9 +187,9 @@ export function BetterKeyPage() {
 
       <Chapter stage="Next" title="What I'm working on">
         <p>
-          Printing and testing the V4A3 enclosure, then testing the complete unit on a real door
-          rather than the rig. Newer footage of the current version will go at the top of this page
-          when it is ready.
+          Getting the first V2 boards made, powering them on, and testing the complete unit on a real
+          door rather than the rig. <a href={links.flux} target="_blank" rel="noreferrer">Flux</a> is
+          sponsoring the design software and prototype manufacturing.
         </p>
       </Chapter>
     </ProjectLayout>
@@ -491,28 +518,152 @@ export function Ece118Page() {
   )
 }
 
-export function LittleLedgerPage() {
-  const project = projectBySlug['little-ledger']
+export function RobotPage() {
+  const project = projectBySlug.robot
+  return (
+    <ProjectLayout project={project}>
+      <ProjectHead
+        project={project}
+        lede="It finds its opponent, hits it, then goes looking for the towers. Nobody touches it after the start."
+      >
+        <p className="body">
+          This was the final project for ECE 118, Mechatronics, at UC Santa Cruz. Three of us had five
+          weeks to build a robot that could hit an opponent with ping-pong balls and put balls through
+          the right holes in two tower targets, in under two minutes. I was mechanical lead, working
+          with a software lead and an electrical lead.
+        </p>
+        <Facts items={[
+          ['My part', 'Mechanical lead: chassis, drivetrain mounts, ball feed and launcher, designed in Onshape'],
+          ['Size', 'Had to start inside an 11 × 11 × 11 in cube'],
+          ['Built with', 'Laser-cut plywood, 3D-printed parts, PVC half-pipe, two gearmotors, a flywheel launcher and a solenoid gate'],
+          ['Status', 'Finished December 2026; passed the autonomous minimum-specification challenge.'],
+        ]} />
+      </ProjectHead>
+
+      <div className="figure-lead"><Video clip={robotVideos.opponent} /></div>
+
+      <Chapter
+        stage="Chassis"
+        title="Flat parts that slot together"
+        media={
+          <Figure
+            image={media.robotDrivetrain}
+            sizes="(max-width: 900px) 100vw, 880px"
+            alt="Laser-cut plywood baseplate with two gearmotors held between slotted plywood supports, each driving a blue wheel"
+            label="Drivetrain · mid-November"
+            caption="Two gearmotors in slotted plywood mounts. Driving the wheels separately lets the robot turn in place, which is also how it aims."
+          />
+        }
+      >
+        <p>
+          I designed the body as flat plywood panels joined with tabs and slots. That made it quick to
+          change: when something did not fit, we could edit one panel in Onshape and cut it again
+          without rebuilding the rest. The base is 10 × 10 in, which left a little room inside the
+          size limit for bumpers and wheels.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="Ball feed"
+        title="Let gravity do the work"
+        media={
+          <Figure
+            image={media.robotFeed}
+            sizes="(max-width: 900px) 100vw, 880px"
+            alt="Upper deck of the robot during assembly: two white PVC half-pipe runs joined by red printed elbows on plywood pillars, beside a red launcher tube"
+            label="Upper deck · late November"
+            caption="The track folds back on itself to hold more balls in the same footprint, then drops them toward the launcher."
+          />
+        }
+      >
+        <p>
+          Balls roll down a folded track made from PVC half-pipe and printed elbows. A solenoid at the
+          bottom lets them through to a spinning flywheel. Using gravity meant one less motor to
+          mount, power and control.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="What went wrong"
+        title="The gate that worked until the flywheel spun"
+        media={
+          <Figure
+            image={media.robotSolenoid}
+            sizes="(max-width: 900px) 100vw, 880px"
+            alt="A small solenoid on a red printed bracket, its plunger reaching into the side of the red launcher guide"
+            label="Solenoid gate"
+            caption="The plunger enters from the side to hold the next ball back."
+          />
+        }
+      >
+        <p>
+          The larger solenoids had run out, so we used a smaller one with less travel. It held the
+          balls when everything was still. With the flywheel running, vibration sometimes shook extra
+          balls past the closed gate, and the robot fired more than it meant to.
+        </p>
+        <p>
+          We carried enough balls to pass anyway, but I would not call it solved. Next time I would
+          give the gate more overlap, and test it loaded with the flywheel running from the start.
+          Each part had worked alone. The problem only showed up once they were together.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="The run"
+        title="Find it, follow the tape, fire"
+        media={
+          <>
+            <Video clip={robotVideos.tape} />
+            <Figure
+              image={media.robotField}
+              sizes="(max-width: 900px) 100vw, 880px"
+              alt="The finished plywood robot on a white field with black tape edges, with orange balls loaded in its track"
+              label="Final robot · December 3"
+              caption="Loaded and on the field."
+            />
+          </>
+        }
+      >
+        <p>
+          The robot spins until it picks up the opponent’s 2 kHz infrared beacon, then fires. After
+          that it follows the tape around the edge of the field, stops when a sensor sees a tower’s
+          white banner, and shoots. Bumper switches tell it when it has hit something so it can back
+          away.
+        </p>
+      </Chapter>
+    </ProjectLayout>
+  )
+}
+
+export function LittlefolioPage() {
+  const project = projectBySlug.littlefolio
   return (
     <ProjectLayout project={project}>
       <ProjectHead project={project} lede="Built for a problem close to home.">
         <p className="body">
-          Little Ledger is an iOS and web app that simplifies attendance, billing and records for
-          small home daycare providers. It is shaped by watching my mom run her in-home daycare and
-          by conversations with other providers about how their days actually work.
+          Littlefolio is an iOS and web app for the paperwork behind a home daycare: attendance,
+          billing and records. It started with watching my mom run hers. I piloted it there, then
+          launched it on the web and the App Store. It was called Little Ledger until December 2026.
         </p>
         <Facts items={[
-          ['For', 'Family home daycares: usually one provider, not a center with staff and a front desk'],
+          ['For', 'Home daycares, usually one provider and maybe an assistant'],
           ['Built with', 'Next.js, Supabase with row-level security, Stripe; SwiftUI for iOS'],
-          ['Status', 'In active development.'],
-          ['More', <a href={links.littleledger} target="_blank" rel="noreferrer">littleledger.app <Arrow /></a>],
+          ['Status', 'On the App Store since December 2026, and live on the web.'],
+          ['Website', <a href={links.littlefolio} target="_blank" rel="noreferrer">mylittlefolio.com <Arrow /></a>],
+          ['iPhone', <a href={links.littlefolioAppStore} target="_blank" rel="noreferrer">App Store <Arrow /></a>],
         ]} />
       </ProjectHead>
 
-      <figure className="figure figure-lead">
-        <LittleLedgerPanel />
-        <figcaption>Product screenshots will be added here.</figcaption>
-      </figure>
+      <Figure
+        className="figure-lead"
+        image={media.littlefolioScreens}
+        zoomable
+        sizes="(max-width: 900px) 100vw, 1320px"
+        alt="Five Littlefolio App Store screens: today's attendance, a monthly bill, a parent signing out a child, billing from paper sheets, and assistant accounts"
+        label="App Store screens"
+        caption="Attendance, bills, parent signatures, billing from paper sheets and assistant accounts. The names are sample data."
+        eager
+      />
 
       <Chapter stage="The problem" title="A daycare is also a small business">
         <p>
@@ -529,40 +680,35 @@ export function LittleLedgerPage() {
 
       <Chapter stage="Discovery" title="Talking to providers">
         <p>
-          Beyond my mom’s daycare, I have been calling and talking with other home daycare providers
-          to understand how they handle attendance, billing and records today, where the time goes,
-          and which problems are worth solving first. Those conversations feed directly into what
-          gets built and what gets left out.
-        </p>
-        <p className="in-progress">
-          <span className="mono">To come</span>
-          Specific examples from these conversations, and the decisions they changed, will be added
-          here.
+          Beyond my mom’s daycare, I called and talked with other home daycare providers to
+          understand how they handle attendance, billing and records, where the time goes, and which
+          problems are worth solving first. Those conversations decide what gets built and what gets
+          left out.
         </p>
       </Chapter>
 
-      <Chapter stage="Decisions" title="What it is, and what it deliberately is not">
+      <Chapter stage="What it does" title="From sign-in to a finished bill">
         <ul className="bullets">
-          <li><strong>One provider, not a center.</strong> No staff scheduling, payroll, parent app or social feed.</li>
-          <li><strong>A smart notebook, not a dashboard.</strong> Plain English, no accounting jargon, and it has to work without live support.</li>
-          <li><strong>Every number shows its work.</strong> Invoice totals and report figures show how they were calculated, and the provider reviews and can adjust them before anything is exported.</li>
-          <li><strong>Billing is deterministic code.</strong> No AI-generated billing decisions; manual adjustment lines wherever a total is computed.</li>
-          <li><strong>Records for an accountant, not tax advice.</strong> It organizes income, expenses and reports; it never files taxes.</li>
-          <li><strong>Minimum sensitive data.</strong> No medical details, photos or video, and each provider’s data is isolated at the database level.</li>
+          <li><strong>Attendance:</strong> parents sign children in and out on the device, and missed times can be fixed later.</li>
+          <li><strong>Billing:</strong> attendance becomes a bill, with custom rates, overtime and billing periods for each family.</li>
+          <li><strong>Paper sheets:</strong> take a photo of a paper sign-in sheet to import it.</li>
+          <li><strong>Payments and expenses:</strong> track what has been paid, and scan receipts.</li>
+          <li><strong>Sleep log:</strong> start and stop naps from the Today screen.</li>
+          <li><strong>Assistants:</strong> each helper gets their own login, and the provider chooses what they can open.</li>
+          <li><strong>Reports:</strong> see each month at a glance.</li>
         </ul>
       </Chapter>
 
-      <Chapter stage="Building" title="What I’ve built so far">
+      <Chapter stage="Decisions" title="What I held on to">
         <ul className="bullets">
-          <li><strong>Attendance:</strong> check-in and check-out, with missing checkout times easy to spot and fix.</li>
-          <li><strong>Families and billing:</strong> child and family records with family-specific billing agreements.</li>
-          <li><strong>Bills and payments:</strong> a step-by-step bill builder with PDF invoices and sharing; payments linked to invoices with statuses and an audit trail.</li>
-          <li><strong>Records and reports:</strong> expense tracking, monthly summaries and tax-ready reports for an accountant to review.</li>
-          <li><strong>Onboarding:</strong> a guided, hands-on walkthrough that uses the real screens instead of a slideshow.</li>
+          <li><strong>A smart notebook, not a dashboard.</strong> Plain English, no accounting jargon, and it has to work without live support.</li>
+          <li><strong>Every number shows its work.</strong> Totals show how they were calculated, and the provider can review and adjust them.</li>
+          <li><strong>Records for an accountant, not tax advice.</strong> It organizes income, expenses and reports; it never files taxes.</li>
+          <li><strong>Each provider’s data stays separate.</strong> It is isolated at the database level.</li>
         </ul>
         <p>
-          A lot of the work has been deciding what to leave out. Each feature has to make sense to a
-          provider who may not be comfortable with software, on a phone, at the end of a long day.
+          Each feature has to make sense to a provider who may not be comfortable with software, on a
+          phone, at the end of a long day.
         </p>
       </Chapter>
     </ProjectLayout>

@@ -7,17 +7,6 @@ const NAV = [
   { href: '/#contact', label: 'Contact' },
 ]
 
-// Little Ledger has no screenshots yet, so its visual is the product's own wordmark
-// and colors (from littleledger.app) rather than an invented interface.
-export function LittleLedgerPanel({ className = '' }) {
-  return (
-    <div className={`ll-panel ${className}`} role="img" aria-label="Little Ledger wordmark">
-      <span className="ll-wordmark">little ledger</span>
-      <span className="ll-tagline">Attendance · Billing · Records</span>
-    </div>
-  )
-}
-
 // Traced from the AM monogram PNG (media-originals/monogram.png). Small sizes need a
 // heavier stroke to stay legible.
 export function Monogram({ className, weight = 14 }) {
@@ -66,7 +55,7 @@ export function Figure({ image, alt, sizes, label, caption, className = '', eage
 
 export function Video({ clip }) {
   return (
-    <figure className="figure figure-video">
+    <figure className={`figure figure-video ${clip.width > clip.height ? 'is-wide' : ''}`}>
       <video
         controls
         playsInline
