@@ -724,13 +724,13 @@ export function SeymourPage() {
         <p className="body">
           For my senior capstone, our team is building two hands-on exhibits for the Seymour Marine
           Discovery Center in Santa Cruz. One lets visitors make a storm and protect a beach from it.
-          The other shows how groundwater moves. I own bench integration, which is the power and
-          water that both of them depend on.
+          The other shows how groundwater moves. I manage the project across both exhibits and own
+          the electrical and water systems that they run on.
         </p>
         <Facts items={[
-          ['Client', 'Seymour Marine Discovery Center, UC Santa Cruz'],
-          ['My part', 'Power distribution and protection, water supply, pumps and filters, drainage, and coordination between the two exhibit teams'],
-          ['Status', 'In development. The concept and success criteria are drafted; my part has not been built or tested yet.'],
+          ['For', 'Seymour Marine Discovery Center, UC Santa Cruz'],
+          ['My role', 'Project management, electrical systems, power distribution, water systems, and integration across both exhibits'],
+          ['Status', 'In development, 2026–2027. The concept and success criteria are drafted; my systems have not been built or tested yet.'],
         ]} />
       </ProjectHead>
 
@@ -745,20 +745,42 @@ export function SeymourPage() {
         eager
       />
 
-      <Chapter stage="The exhibit" title="Can you protect the coast?">
+      <Chapter stage="Research" title="Turning the science into something you can touch">
         <p>
-          In the wave exhibit, a visitor turns a knob to make bigger waves and a crank to raise a reef.
-          Pressure sensors before and after the reef measure the waves, and lights show the
+          A reef protects a beach by breaking waves before they arrive. Groundwater moves slowly
+          through sand and rock where nobody can see it. The hard part is showing each idea to
+          someone who walks up, plays for a minute and moves on.
+        </p>
+        <p>
+          In the wave exhibit, a visitor turns a knob to make bigger waves and a crank to raise a
+          reef. Pressure sensors before and after the reef measure the waves, and lights show the
           difference. If the waves reach the beach too hard, the rocks start to slide. A button puts
           the beach back for the next person.
         </p>
       </Chapter>
 
-      <Chapter stage="Requirements" title="Deciding what counts as working">
+      <Chapter stage="Project management" title="Keeping two exhibits on one plan">
         <p>
-          Before choosing parts, I wrote down how we would prove each system works. These are proposed
-          targets. We still need to confirm them with the museum, and the electrical safety checks
-          need faculty and facilities review.
+          The two exhibits share a bench, a power supply and a water system, so a change on one side
+          can break the other. I coordinate the two teams, set the requirements for the shared
+          systems, track deliverables, and define how we will prove each part works.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Electrical" title="One power system for everything">
+        <p>
+          Motors, pumps, sensors, lights and controllers all run from the same supply. I am working
+          out the power budget, how power is distributed, and what protects each branch if something
+          fails. That includes how the sensors and controls connect, so both exhibits come together
+          as one system.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Public use" title="Built for a full day of visitors">
+        <p>
+          A museum exhibit runs all day around children and water, and the staff have to be able to
+          look after it. These are the targets I wrote for our testing. We still need to confirm them
+          with the museum, and the electrical safety checks need faculty and facilities review.
         </p>
         <ul className="bullets">
           <li><strong>Safety:</strong> no hazardous voltage anywhere a visitor can reach.</li>

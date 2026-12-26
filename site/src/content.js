@@ -120,12 +120,12 @@ export const projects = [
   {
     slug: 'seymour',
     href: '/projects/seymour/',
-    title: 'Museum Wave Tank',
-    category: 'Senior Capstone · In Development',
-    disciplines: ['Power Distribution', 'Water Systems', 'Seymour Marine Discovery Center'],
+    title: 'Seymour Marine Discovery Center',
+    category: 'Exhibit Design & Systems Engineering · Senior Capstone',
+    disciplines: ['Project Management', 'Electrical Systems', 'System Integration'],
     summary:
-      'Two hands-on exhibits for the Seymour Marine Discovery Center in Santa Cruz, about coastal waves and groundwater. I own bench integration: the power and water both exhibits run on.',
-    status: 'In development. Success criteria drafted; targets to be confirmed with the museum.',
+      'Designing and building two interactive marine science exhibits about coastal waves and groundwater. I handle project management, electrical systems, power distribution and system integration.',
+    status: 'Currently in development, 2026–2027.',
     slides: [{ image: media.seymourSystem }],
   },
   {

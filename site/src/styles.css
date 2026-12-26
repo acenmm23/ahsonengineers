@@ -99,7 +99,7 @@ a:hover .arrow-down { transform: translateY(3px); }
    wrapper's bottom border is the raised part of the rule, so the torso ends on it.
    Right, row 2: the work heading, whose left border is the vertical drop. The borders
    meet at the centre of the column gap (--g / 2), so the step reads as one line. */
-.hero { padding: calc(var(--header) + 48px) 0 0; }
+.hero { padding: calc(var(--header) + 24px) 0 0; }
 .hero-grid {
   /* The right column is wider than the composition, which is centred in it, so the name
      sits in from the edge while the raised rule still runs to the page's right edge, in
@@ -113,7 +113,7 @@ a:hover .arrow-down { transform: translateY(3px); }
   column-gap: var(--g);
 }
 .hero-left { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; margin-left: calc(var(--g) / -2); padding-left: calc(var(--g) / 2); border-bottom: 1px solid var(--text); }
-.hero-frame { container-type: inline-size; width: 440px; }
+.hero-frame { container-type: inline-size; width: 365px; }
 /* Cut the frame's empty overhang at the page edge so it never adds sideways scroll. */
 .hero-left { overflow-x: clip; }
 
@@ -124,9 +124,9 @@ a:hover .arrow-down { transform: translateY(3px); }
 .hero-stage {
   --top: 6cqw;                        /* headroom so the hair is never clipped */
   --f: 27cqw;                         /* "Momin" spans ~88% of the frame */
-  --pw: 60cqw;
-  --px: 18.5cqw;                      /* head centred over "so" */
-  --py: -4cqw;                        /* hair rises just above the cap line */
+  --pw: 53cqw;                        /* small enough that "Ahson" stays readable */
+  --px: 22cqw;                      /* head centred over "so" */
+  --py: 4cqw;                         /* head sits low between the two lines */
   position: relative;
   isolation: isolate;
   padding-top: var(--top);
@@ -255,9 +255,9 @@ a:hover .arrow-down { transform: translateY(3px); }
 /* A quiet lead-in to the projects, deliberately smaller than the hero type. */
 .work-lead h2 {
   /* Same box as the frame above, so the text centres under the torso (the hoodie's
-     centre sits at ~48.5% of the 440px frame). */
-  width: 427px;
-  margin-left: calc((100% - 440px) / 2);
+     centre sits at ~48.5% of the 365px frame). */
+  width: 354px;
+  margin-left: calc((100% - 365px) / 2);
   text-align: center;
   font-family: var(--display);
   font-size: clamp(24px, 2vw, 30px);
@@ -510,9 +510,9 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
 
 /* Tablet: keep the hero side by side, with equal columns */
 @media (max-width: 900px) {
-  .hero { padding-top: calc(var(--header) + 48px); }
+  .hero { padding-top: calc(var(--header) + 32px); }
   .hero-grid { --g: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .hero-frame { width: 100%; }
+  .hero-frame { width: 84%; }
   .work-lead h2 { width: 97%; margin-left: 0; }
   .hero-hello { font-size: 36px; }
   .hero-intro { font-size: 16.5px; }
@@ -536,7 +536,7 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
   .hero-left, .hero-intro, .hero-facts-row, .work-lead { grid-column: 1; grid-row: auto; margin: 0; }
   .hero-facts-row { padding: 0; border-bottom: 0; border-top: 1px solid var(--rule); }
   .hero-left { padding-left: 0; }
-  .hero-frame { width: min(100%, 440px); }
+  .hero-frame { width: min(84%, 365px); }
   .hero-intro { padding: 0; }
   .work-lead { display: block; padding: 40px 0 0; border-left: 0; }
   .work-lead h2 { width: auto; text-align: left; }
@@ -557,7 +557,7 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
      intro reads as a single comfortable column. */
   .hero { padding-top: calc(var(--header) + 20px); }
   .hero-grid { row-gap: 26px; }
-  .hero-frame { width: 92%; }
+  .hero-frame { width: 78%; }
   .hero-hello { margin-bottom: 12px; font-size: 34px; }
   .hero-intro { font-size: 16.5px; line-height: 1.55; }
   .hero-intro > p + p { margin-top: 12px; }

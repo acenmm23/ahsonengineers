@@ -71,29 +71,23 @@ function Hero() {
         <div className="hero-intro" id="about">
           <p className="hero-hello">hey!</p>
           <p>
-            I tend to notice the little workarounds people get used to—and wonder if there's a
-            better way.
+            I tend to notice the little workarounds people get used to and wonder if there's a better
+            way.
           </p>
           <p>
-            <a href={links.betterkey} target="_blank" rel="noreferrer">theBetterKey</a> started when I
-            caught myself clicking my car key at my front door. Littlefolio came from watching my mom
-            deal with the paperwork behind her daycare. I like following those
-            problems wherever the solution leads, whether that's CAD, circuits, code, or something
-            I haven't learned yet.
-          </p>
-          <p>
-            My build ethos is simple: test early, learn fast, and fix problems before they get
-            expensive. I'd rather find a flaw today than spend another week optimizing the wrong
-            design.
+            Clicking my car key at my front door led to{' '}
+            <a href={links.betterkey} target="_blank" rel="noreferrer">theBetterKey</a>. Watching my mom manage her
+            daycare paperwork led to Littlefolio. I like following those problems wherever the
+            solution leads, whether that's circuits, CAD, code, or something I haven't learned yet.
           </p>
         </div>
 
         {/* Sits right of the step, on the lower rule, level with "things I've made". */}
         <div className="hero-facts-row">
           <dl className="hero-facts">
-            <div><dt>Studying</dt><dd>B.S. Electrical Engineering, UC Santa Cruz, graduating June 2027</dd></div>
-            <div><dt>Open to</dt><dd>Full-time engineering roles from June 2027. <a href={links.resume} target="_blank" rel="noreferrer">Résumé (PDF)</a></dd></div>
-            <div><dt>Into</dt><dd>Electronics, embedded systems, hardware, product design</dd></div>
+            <div><dt>Studying</dt><dd>Electrical Engineering, UC Santa Cruz · June 2027</dd></div>
+            <div><dt>Open to</dt><dd>Full-time engineering roles from June 2027</dd></div>
+            <div><dt>Résumé</dt><dd><a href={links.resume} target="_blank" rel="noreferrer">View PDF</a></dd></div>
           </dl>
         </div>
 
