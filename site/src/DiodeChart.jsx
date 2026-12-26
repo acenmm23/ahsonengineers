@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { diodeSweep } from './content.js'
+import { diodeSweep } from './content.jsx'
 
 // Ideal diode equation with the values extracted in the lab (n = 1.662, I_S = 0.823 nA).
 const model = (v) => 0.823e-6 * (Math.exp(v / (1.662 * 0.02585)) - 1) // mA

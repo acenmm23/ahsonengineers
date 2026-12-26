@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { links } from './content.js'
+import { links } from './content.jsx'
 
 const NAV = [
   { href: '/#work', label: 'Work' },
@@ -37,18 +37,68 @@ export function Photo({ image, alt, sizes, eager, className }) {
   )
 }
 
-// `zoomable` links the image to its full-size file, for detail that is too small to read
-// on a phone (the schematic).
+// Full-screen view for diagrams. It opens enlarged on phones, where you drag to look
+// around, and a tap switches between that and the whole picture.
+function Viewer({ image, alt, onClose }) {
+  const ref = useRef(null)
+  const paneRef = useRef(null)
+  const [big, setBig] = useState(() => window.innerWidth < 900)
+  useEffect(() => {
+    const dialog = ref.current
+    dialog.showModal()
+    document.documentElement.style.overflow = 'hidden'
+    return () => { document.documentElement.style.overflow = '' }
+  }, [])
+  const toggle = (e) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    const at = [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height]
+    setBig((was) => !was)
+    requestAnimationFrame(() => {
+      const pane = paneRef.current
+      pane.scrollTo(at[0] * pane.scrollWidth - pane.clientWidth / 2, at[1] * pane.scrollHeight - pane.clientHeight / 2)
+    })
+  }
+  return (
+    <dialog className="viewer" ref={ref} onClose={onClose} aria-label={alt}>
+      <div className="viewer-bar">
+        <span>{big ? 'Drag to look around. Tap to see it all.' : 'Tap the picture to zoom in.'}</span>
+        <button type="button" onClick={() => ref.current.close()}>Close</button>
+      </div>
+      <div className="viewer-pane" ref={paneRef}>
+        <img src={image.src} width={image.width} height={image.height} alt={alt} onClick={toggle} className={big ? 'is-big' : undefined} />
+      </div>
+    </dialog>
+  )
+}
+
+// Apple's own badge artwork, unmodified (media/app-store-badge.svg).
+export function AppStoreBadge({ href }) {
+  return (
+    <a className="app-store" href={href} target="_blank" rel="noreferrer">
+      <img src="/media/app-store-badge.svg" width="132" height="44" alt="Download on the App Store" />
+    </a>
+  )
+}
+
+// `zoomable` opens the image in the viewer above, for detail too small to read on a phone.
+// It is still a link to the full-size file, so opening it in a new tab works.
 export function Figure({ image, alt, sizes, label, caption, className = '', eager, zoomable }) {
+  const [open, setOpen] = useState(false)
   const photo = <Photo image={image} alt={alt} sizes={sizes} eager={eager} />
+  const show = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !window.HTMLDialogElement) return
+    e.preventDefault()
+    setOpen(true)
+  }
   return (
     <figure className={`figure ${className}`}>
-      {zoomable ? <a href={image.src} target="_blank" rel="noreferrer" className="figure-zoom">{photo}</a> : photo}
+      {zoomable ? <a href={image.src} onClick={show} className="figure-zoom">{photo}</a> : photo}
       <figcaption>
         {label && <span className="mono">{label}</span>}
         {caption}
-        {zoomable && <> <a href={image.src} target="_blank" rel="noreferrer" className="figure-zoom-link">Open full size <Arrow /></a></>}
+        {zoomable && <> <a href={image.src} onClick={show} className="figure-zoom-link">View larger</a></>}
       </figcaption>
+      {open && <Viewer image={image} alt={alt} onClose={() => setOpen(false)} />}
     </figure>
   )
 }
@@ -103,9 +153,9 @@ export function Header() {
         <a href="/" className="brand" aria-label="Ahson Momin, home">
           <Monogram className="brand-mark" weight={30} />
         </a>
-        {/* On phones the profile links give way to Contact, keeping the logo centred. */}
+        {/* On phones LinkedIn and Instagram give way to Contact, keeping the logo centred. */}
         <nav className="header-social" aria-label="Profiles">
-          {links.resume && <a href={links.resume} target="_blank" rel="noreferrer" className="wide-only">Résumé</a>}
+          {links.resume && <a href={links.resume} target="_blank" rel="noreferrer" >Résumé</a>}
           <a href={links.linkedin} target="_blank" rel="noreferrer" className="wide-only">LinkedIn <Arrow /></a>
           <a href={links.instagram} target="_blank" rel="noreferrer" className="wide-only">Instagram <Arrow /></a>
           <a href="/#contact" className="narrow-only">Contact</a>

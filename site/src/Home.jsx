@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { links, media, portrait, projects, recognition } from './content.js'
-import { Header, Contact, Photo, Arrow } from './components.jsx'
+import { links, media, portrait, projects, recognition } from './content.jsx'
+import { Header, Contact, Photo, Arrow, AppStoreBadge } from './components.jsx'
+import Exploded from './Exploded.jsx'
 
 // The name is set twice: the real <h1>, and an aria-hidden light copy masked to the
 // portrait's silhouette so "Momin" turns light exactly where it crosses it.
@@ -87,7 +88,7 @@ function Hero() {
           <dl className="hero-facts">
             <div><dt>Studying</dt><dd>Electrical Engineering, UC Santa Cruz · June 2027</dd></div>
             <div><dt>Open to</dt><dd>Full-time engineering roles from June 2027</dd></div>
-            <div><dt>Résumé</dt><dd><a href={links.resume} target="_blank" rel="noreferrer">View PDF</a></dd></div>
+            <div className="wide-facts"><dt>Résumé</dt><dd><a href={links.resume} target="_blank" rel="noreferrer">View PDF</a></dd></div>
           </dl>
         </div>
 
@@ -104,71 +105,92 @@ function Hero() {
   )
 }
 
-// Hovering (or focusing) an entry slides through its images; on touch screens they play
-// while the entry is in view, and the strip can also be swiped. It always returns to the
-// first image when the entry becomes inactive.
-const SLIDE_MS = 2200
+// With a mouse, hovering an entry moves through its images and it returns to the first one
+// afterwards. Touch screens never move on their own: swipe, or use the arrows. Once someone
+// uses the arrows, the carousel stays where they put it.
+const FIRST_MS = 700
+const SLIDE_MS = 2600
+const EXPLODE_MS = 4200
 
-function Slides({ slides, active }) {
+function Slides({ project, active }) {
+  const { slides, href } = project
   const trackRef = useRef(null)
   const [index, setIndex] = useState(0)
+  const [manual, setManual] = useState(false)
+  const [touched, setTouched] = useState(false)
+  // Only the first picture loads with the page. The rest wait for the mouse, or on a touch
+  // screen for the entry to be in view, so they are there before the first swipe.
+  const [seen, setSeen] = useState(false)
   const count = slides.length
+  useEffect(() => { if (active || touched) setSeen(true) }, [active, touched])
+  useEffect(() => {
+    if (!window.matchMedia('(hover: none)').matches) return undefined
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.5 })
+    io.observe(trackRef.current)
+    return () => io.disconnect()
+  }, [])
+  const auto = active && !manual && count > 1
+
+  const go = (i) => {
+    const track = trackRef.current
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    track.scrollTo({ left: track.children[i].offsetLeft - track.children[0].offsetLeft, behavior: still ? 'auto' : 'smooth' })
+  }
 
   useEffect(() => {
-    const track = trackRef.current
-    if (!track || count < 2) return undefined
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const go = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: still ? 'auto' : 'smooth' })
-    if (!active) { go(0); return undefined }
-    if (still) return undefined
-    let i = Math.round(track.scrollLeft / track.clientWidth)
-    const first = setTimeout(() => { i = (i + 1) % count; go(i) }, 500)
-    const timer = setInterval(() => { i = (i + 1) % count; go(i) }, SLIDE_MS)
-    return () => { clearTimeout(first); clearInterval(timer) }
-  }, [active, count])
+    if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const wait = index === 0 ? FIRST_MS : slides[index].frames ? EXPLODE_MS : SLIDE_MS
+    const timer = setTimeout(() => go((index + 1) % count), wait)
+    return () => clearTimeout(timer)
+  }, [auto, index, count, slides])
 
-  const onScroll = (e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))
+  const hovered = useRef(false)
+  useEffect(() => {
+    if (active) hovered.current = true
+    else if (hovered.current && !manual) go(0)
+  }, [active, manual])
+
+  const onScroll = (e) => setIndex(Math.min(count - 1, Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth)))
+  const step = (by) => { setManual(true); setTouched(true); go((index + by + count) % count) }
 
   return (
     <>
-      <div className="slides" ref={trackRef} onScroll={onScroll}>
-        {slides.map((s) => (
-          <Photo key={s.image.src} image={s.image} alt="" sizes="(max-width: 900px) 100vw, 760px" className={s.contain ? 'is-contain' : undefined} />
-        ))}
+      <a className="entry-media" href={href} tabIndex={-1} aria-hidden="true" onTouchStart={() => setTouched(true)}>
+        <div className="slides" ref={trackRef} onScroll={onScroll}>
+          {/* The frame around each picture never changes, so a swipe keeps its place. */}
+          {slides.map((s, i) => (
+            <div key={s.image.src} className="slide">
+              {i > 0 && !seen ? null : s.frames
+                ? <Exploded view={s.frames} open={i === index} load={active || touched} />
+                : <Photo image={s.image} alt="" sizes="(max-width: 700px) 62vw, 640px" className={s.contain ? 'is-contain' : undefined} />}
+            </div>
+          ))}
+        </div>
+      </a>
+      <div className="slide-bar">
+        <p className="slide-caption">{slides[index].caption}</p>
+        {count > 1 && (
+          <div className="slide-nav">
+            <button type="button" onClick={() => step(-1)} aria-label={`Previous image, ${project.title}`}><Arrow dir="left" /></button>
+            <span aria-hidden="true">{index + 1}/{count}</span>
+            <button type="button" onClick={() => step(1)} aria-label={`Next image, ${project.title}`}><Arrow dir="right" /></button>
+          </div>
+        )}
       </div>
-      {count > 1 && (
-        <span className="slide-dots" aria-hidden="true">
-          {slides.map((s, i) => <i key={s.image.src} className={i === index ? 'is-on' : undefined} />)}
-        </span>
-      )}
     </>
   )
-}
-
-// Touch screens have no hover, so there an entry's slides play while its image is
-// mostly on screen, and stop once it scrolls away.
-function useInViewOnTouch(ref, setActive) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return undefined
-    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { threshold: 0.75 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [ref, setActive])
 }
 
 function Entry({ project, index }) {
   const p = project
   const [active, setActive] = useState(false)
-  const mediaRef = useRef(null)
-  useInViewOnTouch(mediaRef, setActive)
-  const on = () => setActive(true)
-  const off = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setActive(false) }
   return (
-    <li className="entry" onMouseEnter={on} onMouseLeave={() => setActive(false)} onFocus={on} onBlur={off}>
-      <a className="entry-media" href={p.href} tabIndex={-1} aria-hidden="true" ref={mediaRef}>
-        <Slides slides={p.slides} active={active} />
-      </a>
+    <li
+      className="entry"
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(true) }}
+      onPointerLeave={() => setActive(false)}
+    >
+      <Slides project={p} active={active} />
       <p className="entry-meta">
         <span className="mono entry-no">{String(index + 1).padStart(2, '0')}</span>
         <span className="entry-category">{p.category}</span>
@@ -186,6 +208,7 @@ function Entry({ project, index }) {
               {p.site.label} <Arrow />
             </a>
           )}
+          {p.appStore && <AppStoreBadge href={p.appStore} />}
         </div>
       </div>
     </li>

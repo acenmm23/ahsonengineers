@@ -10,6 +10,7 @@ export const links = {
   betterkey: 'https://thebetterkey.com',
   littlefolio: 'https://mylittlefolio.com',
   littlefolioAppStore: 'https://apps.apple.com/us/app/littlefolio-daycare-app/id6807577244',
+  ccBySa: 'https://creativecommons.org/licenses/by-sa/2.0/',
   flux: 'https://www.flux.ai',
   // No phone number in this version. Anything left null is not rendered.
   resume: '/Ahson-Momin-Resume.pdf',
@@ -24,6 +25,9 @@ const photo = (name, widths, width, height) => ({
 
 export const media = {
   betterkeyV11: photo('betterkey-v11-set', [1640, 800], 1640, 1093),
+  // The exploded view from thebetterkey.com (V11). Frames are in media/exploded/.
+  betterkeyExploded: { src: '/media/exploded/wide-00.webp', width: 1640, height: 1000 },
+  betterkeyRig: photo('betterkey-rig', [1280, 760], 1280, 800),
   betterkeyCad: photo('betterkey-cad', [1440, 800], 1440, 720),
   betterkeyV1V4: photo('betterkey-v1-v4', [1500, 800], 1500, 1000),
   betterkeyPrints: photo('betterkey-prints', [1320, 800], 1320, 700),
@@ -39,6 +43,15 @@ export const media = {
   // Littlefolio's own App Store artwork, set side by side. The names in it are sample data.
   littlefolioCard: photo('littlefolio-card', [1280, 760], 1280, 800),
   littlefolioScreens: photo('littlefolio-screens', [2000, 1000], 2000, 892),
+  littlefolioWeb: photo('littlefolio-web', [1600, 800], 1600, 1000),
+  // Building: Ken Chan. Coast: Smart Destinations. Both CC BY-SA 2.0 on Wikimedia Commons;
+  // credit them wherever they appear.
+  seymourBuilding: photo('seymour-building', [800], 800, 532),
+  seymourCoast: photo('seymour-coast', [1600, 800], 1600, 1000),
+  // Exported from the team's draw.io concept drawings (V10 front, V09 oblique, block diagram).
+  seymourWaveFront: photo('seymour-wave-front', [2000, 900], 2000, 1250),
+  seymourWaveOblique: photo('seymour-wave-oblique', [2000, 900], 2000, 1250),
+  seymourWaveSignals: photo('seymour-wave-signals', [2000, 900], 2000, 1250),
   // Source is media-originals/seymour/system.html.
   seymourSystem: photo('seymour-system', [2000, 1000], 2000, 1250),
   scopeFft: photo('devices-scope-fft', [1536, 800], 1536, 1152),
@@ -54,6 +67,12 @@ export const media = {
   pcbBlock: photo('receiver-block', [2000, 1000], 2000, 1250),
   pcbPlacement: photo('receiver-placement', [1600, 800], 1600, 1200),
   pcbGround: photo('receiver-ground', [1600, 800], 1600, 1200),
+  pcbMotor: photo('receiver-motor', [2400, 1200], 2400, 1560),
+  // Transmitter TX-R1 and the receiver at the same scale, from their KiCad files.
+  boardsPair: photo('boards-pair', [1800, 900], 1800, 1125),
+  transmitter3d: photo('transmitter-3d', [1800, 900], 1800, 1080),
+  transmitterLayout: photo('transmitter-layout', [1800, 900], 1800, 1100),
+  transmitterBlock: photo('transmitter-block', [2000, 1000], 2000, 950),
   pcbSchematic: photo('receiver-schematic', [2400, 1200], 2400, 1697),
 }
 
@@ -68,7 +87,8 @@ export const portrait = {
 }
 
 // Selected Work, in display order. Adding a project = adding an entry here plus its
-// page in ProjectPages.jsx and an HTML entry under site/projects/.
+// page in ProjectPages.jsx and an HTML entry under site/projects/. Each slide has a short
+// caption that says what it is (render, prototype, concept). `frames` plays the exploded view.
 export const projects = [
   {
     slug: 'betterkey',
@@ -77,29 +97,64 @@ export const projects = [
     category: 'Hardware Product Development',
     disciplines: ['Mechanical Design', 'Embedded Systems', 'Rapid Prototyping'],
     summary:
-      'A retrofit that lets a dedicated RF key fob operate the deadbolt you already have. It started as a big green box on a test rig and is now two custom circuit boards and a much smaller enclosure.',
-    status: 'V1 works on a test rig. V2 boards and enclosure are designed; fabrication is next.',
+      'A box that fits over the deadbolt you already have, and a button for your key that opens it. It started as a big green prototype on a test rig and is now down to a small enclosure with its own electronics.',
+    status: 'V1 works on a test rig. The V11 enclosure and both circuit boards are designed; making them is next.',
     site: { label: 'thebetterkey.com', href: links.betterkey },
-    // First slide shows by default; the rest slide in on hover.
     slides: [
-      { image: media.betterkeyV11 },
-      { image: media.betterkeyV1V4 },
-      { image: media.betterkeyPrints },
+      { image: media.betterkeyV11, caption: 'Latest design with key fobs · render' },
+      { image: media.betterkeyExploded, frames: 'wide', caption: 'Everything inside the lock · render' },
+      { image: media.betterkeyV1V4, caption: 'V4 beside V1 · printed' },
+      { image: media.betterkeyPrints, caption: 'Versions in between · printed' },
+      { image: media.betterkeyRig, caption: 'V1 on the test rig · prototype' },
     ],
   },
   {
     slug: 'rf-pcb',
     href: '/projects/rf-pcb/',
-    title: 'RF Receiver PCB',
-    category: 'RF & Mixed-Signal PCB Design',
-    disciplines: ['KiCad', '4-Layer Layout', 'Power & Motor Drive'],
+    title: 'BetterKey Wireless Electronics',
+    category: 'PCB Design & RF Systems',
+    disciplines: ['KiCad', '2.4 GHz Radio', 'Power & Motor Drive'],
     summary:
-      'The lock-side board for theBetterKey V2: 62 × 62 mm, four layers, a 2.4 GHz nRF52840 radio module, a 3.3 V buck converter, a motor driver with stall detection and both battery holders.',
-    status: 'Routed with zero DRC and ERC errors; in pre-fabrication review.',
+      'The two circuit boards behind theBetterKey. A four-layer receiver in the lock runs the motor and watches for a jam. A two-layer transmitter, 19 mm wide, fits on your key and runs off a coin cell.',
+    status: 'Both boards are routed and pass every KiCad check. Neither has been built or tested yet.',
     slides: [
-      { image: media.pcb3dCard },
-      { image: media.pcbLayoutCard },
-      { image: media.pcbBlock },
+      { image: media.boardsPair, caption: 'Receiver and transmitter, same scale · render' },
+      { image: media.pcb3dCard, caption: 'Receiver, 62 × 62 mm · render' },
+      { image: media.transmitter3d, caption: 'Transmitter, 19 × 32.8 mm · render' },
+      { image: media.pcbLayoutCard, caption: 'Receiver, top copper' },
+    ],
+  },
+  {
+    slug: 'seymour',
+    href: '/projects/seymour/',
+    title: 'Seymour Marine Discovery Center',
+    category: 'Exhibit Design & Systems Engineering · Senior Capstone',
+    disciplines: ['Project Management', 'Electrical Systems', 'System Integration'],
+    summary:
+      'Two hands-on exhibits for a real marine science center: one about protecting a coast from waves, one about groundwater. I manage the project and own the power, water and integration that both run on.',
+    status: 'In development, 2026–2027. Concept stage; nothing is built yet.',
+    slides: [
+      { image: media.seymourBuilding, caption: <>The Seymour Center · photo: Ken Chan, <a href={links.ccBySa} target="_blank" rel="noreferrer">CC BY-SA 2.0</a>, cropped</> },
+      { image: media.seymourWaveFront, contain: true, caption: 'Wave exhibit, front · concept' },
+      { image: media.seymourWaveOblique, contain: true, caption: 'Wave exhibit, from above · concept' },
+      { image: media.seymourSystem, contain: true, caption: 'Power and water for both exhibits' },
+      { image: media.seymourWaveSignals, contain: true, caption: 'Wave exhibit, sensors and controls' },
+    ],
+  },
+  {
+    slug: 'littlefolio',
+    href: '/projects/littlefolio/',
+    title: 'Littlefolio',
+    category: 'Software Product Development & Commercialization',
+    disciplines: ['SwiftUI', 'Next.js & Supabase', 'Pricing & Outreach'],
+    summary:
+      'An iPhone, iPad and web app for the paperwork behind a home daycare. I built it for my mom’s, then had to learn everything that comes after the code: payments, App Review, pricing and finding customers.',
+    status: 'Live on the App Store and the web since December 2026.',
+    site: { label: 'mylittlefolio.com', href: links.littlefolio },
+    appStore: links.littlefolioAppStore,
+    slides: [
+      { image: media.littlefolioCard, caption: 'iPhone app · sample data' },
+      { image: media.littlefolioWeb, caption: 'Web app · sample data' },
     ],
   },
   {
@@ -112,33 +167,10 @@ export const projects = [
       'A ball-launching robot that finds its opponent by infrared beacon, follows a tape line to its targets and fires on its own. I was mechanical lead on a team of three.',
     status: 'Finished December 2026; passed its autonomous performance test.',
     slides: [
-      { image: media.robotField },
-      { image: media.robotFeed },
-      { image: media.robotSolenoid },
+      { image: media.robotField, caption: 'On the field, loaded' },
+      { image: media.robotFeed, caption: 'Ball feed, during assembly' },
+      { image: media.robotSolenoid, caption: 'Solenoid gate' },
     ],
-  },
-  {
-    slug: 'seymour',
-    href: '/projects/seymour/',
-    title: 'Seymour Marine Discovery Center',
-    category: 'Exhibit Design & Systems Engineering · Senior Capstone',
-    disciplines: ['Project Management', 'Electrical Systems', 'System Integration'],
-    summary:
-      'Designing and building two interactive marine science exhibits about coastal waves and groundwater. I handle project management, electrical systems, power distribution and system integration.',
-    status: 'Currently in development, 2026–2027.',
-    slides: [{ image: media.seymourSystem }],
-  },
-  {
-    slug: 'littlefolio',
-    href: '/projects/littlefolio/',
-    title: 'Littlefolio',
-    category: 'iOS App Development & Product Strategy',
-    disciplines: ['SwiftUI', 'Web Development', 'Customer Discovery'],
-    summary:
-      'An iOS and web app for attendance, billing and records at home daycares. It started with my mom’s daycare and used to be called Little Ledger.',
-    status: 'Live on the web and the App Store.',
-    site: { label: 'mylittlefolio.com', href: links.littlefolio },
-    slides: [{ image: media.littlefolioCard }],
   },
   {
     slug: 'ece118',
@@ -150,9 +182,9 @@ export const projects = [
       'A single-supply analog circuit that picks a 2 kHz infrared beacon out of room light. Debugged on a breadboard, then rebuilt by hand on perfboard and brought up stage by stage.',
     status: 'Built on perfboard; stage gains measured after debugging.',
     slides: [
-      { image: media.perfboard },
-      { image: media.schematic, contain: true },
-      { image: media.solderSide },
+      { image: media.perfboard, caption: 'Soldered board' },
+      { image: media.schematic, contain: true, caption: 'Schematic, as built' },
+      { image: media.solderSide, caption: 'Solder side' },
     ],
   },
   {
@@ -164,7 +196,7 @@ export const projects = [
     summary:
       'Bench measurements of a 1N4148 diode and three transistor current mirrors, checked against the diode equation and datasheet values.',
     status: 'Finished summer 2026.',
-    slides: [{ image: media.scopeFft }],
+    slides: [{ image: media.scopeFft, caption: 'Diode distortion on the scope' }],
   },
 ]
 
@@ -175,10 +207,10 @@ export const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p])
 export const betterkeyVideos = [
   {
     chapter: 'v1',
-    src: '/media/betterkey-v1-door.mp4',
+    src: '/media/betterkey-v1-door-1080.mp4',
     poster: '/media/betterkey-v1-door-poster.jpg',
-    width: 2160,
-    height: 3840,
+    width: 1080,
+    height: 1920,
     label: 'Video · V1',
     caption: 'V1 on a wooden test rig, with the electronics still spread across the bench.',
   },

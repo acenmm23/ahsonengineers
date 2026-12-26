@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500..900&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #f6f5f1; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; }
+  .t { font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 29px; letter-spacing: -0.02em; fill: #1c1c1a; }
+  .s { font-family: 'IBM Plex Mono', monospace; font-size: 18px; fill: #666660; }
+  .head { font-family: 'IBM Plex Mono', monospace; font-size: 18px; letter-spacing: 0.12em; fill: #1c1c1a; }
+  .dark .t { fill: #f6f5f1; } .dark .s { fill: rgba(246,245,241,.72); }
+  .box { fill: #fffefb; stroke: #1c1c1a; stroke-width: 2; } .boxd { fill: #1c1c1a; }
+  .off { fill: none; stroke: #1c1c1a; stroke-width: 2; stroke-dasharray: 7 6; }
+  .pwr { fill: none; stroke: #1c1c1a; stroke-width: 3.5; } .sig { fill: none; stroke: #8a8880; stroke-width: 2; } .rf { fill: none; stroke: #e0461c; stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+</style>
+<svg viewBox="0 0 1600 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c1c1a"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8880"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0461c"/></marker>
+  </defs>
+  <text class="head" x="80" y="82">BLOCK DIAGRAM · THEBETTERKEY V2 TRANSMITTER</text>
+  <text class="s" x="80" y="114">19 × 32.8 mm · 2 layers · 11 fitted parts</text>
+  <rect class="off" x="80" y="310" width="250" height="140" rx="12"/>
+  <text class="t" x="104" y="368">CR2016 cell</text><text class="s" x="104" y="402">3 V, in a holder</text>
+  <path class="pwr" d="M330 380H432" marker-end="url(#ap)"/>
+  <rect class="box" x="440" y="310" width="250" height="140" rx="12"/>
+  <text class="t" x="464" y="368">Capacitors</text><text class="s" x="464" y="402">47 + 10 + 0.1 µF</text>
+  <path class="pwr" d="M690 380H792" marker-end="url(#ap)"/>
+  <g class="dark"><rect class="boxd" x="800" y="280" width="340" height="200" rx="12"/>
+  <text class="t" x="828" y="348">Radio + MCU</text><text class="s" x="828" y="384">E104-BT5005A</text><text class="s" x="828" y="412">nRF52805 · 2.4 GHz</text></g>
+  <path class="rf" d="M1140 380H1262" marker-end="url(#ar)"/>
+  <rect class="off" x="1270" y="310" width="250" height="140" rx="12"/>
+  <text class="t" x="1294" y="368">Receiver</text><text class="s" x="1294" y="402">on the lock</text>
+  <rect class="box" x="620" y="560" width="270" height="120" rx="12"/>
+  <text class="t" x="644" y="612">Two buttons</text><text class="s" x="644" y="644">lock · unlock</text>
+  <path class="sig" d="M860 560V488" marker-end="url(#as)"/>
+  <rect class="box" x="920" y="560" width="270" height="120" rx="12"/>
+  <text class="t" x="944" y="612">Status LED</text><text class="s" x="944" y="644">green</text>
+  <path class="sig" d="M1000 480V552" marker-end="url(#as)"/>
+  <rect class="box" x="810" y="150" width="320" height="90" rx="12"/>
+  <text class="t" x="834" y="205">Programming pads</text><path class="sig" d="M970 240V272" marker-end="url(#as)"/>
+  <text class="s" x="80" y="660">Dashed boxes are off this board.</text>
+</svg>

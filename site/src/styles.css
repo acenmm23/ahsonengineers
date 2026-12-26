@@ -252,7 +252,7 @@ a:hover .arrow-down { transform: translateY(3px); }
   padding: 18px 0 18px calc(var(--g) / 2);
   border-left: 1px solid var(--text);
 }
-/* A quiet lead-in to the projects, deliberately smaller than the hero type. */
+/* The lead-in to the projects: second only to the name. */
 .work-lead h2 {
   /* Same box as the frame above, so the text centres under the torso (the hoodie's
      centre sits at ~48.5% of the 365px frame). */
@@ -260,8 +260,9 @@ a:hover .arrow-down { transform: translateY(3px); }
   margin-left: calc((100% - 365px) / 2);
   text-align: center;
   font-family: var(--display);
-  font-size: clamp(24px, 2vw, 30px);
+  font-size: clamp(34px, 2.9vw, 42px);
   line-height: 1.05;
+  white-space: nowrap;
   letter-spacing: -0.025em;
   font-weight: 700;
 }
@@ -269,7 +270,7 @@ a:hover .arrow-down { transform: translateY(3px); }
 .work-arrow { display: inline-block; width: 0.32em; height: 0.72em; margin-left: 0.3em; vertical-align: -0.02em; color: #e0461c; }
 .entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px clamp(28px, 3.5vw, 56px); }
 .entry { display: flex; flex-direction: column; }
-.entry-meta { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
+.entry-meta { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; }
 .entry-no { color: var(--muted); }
 .entry-category { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .entry-title {
@@ -283,18 +284,33 @@ a:hover .arrow-down { transform: translateY(3px); }
 .entry-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1em; }
 .entry-media { position: relative; display: block; overflow: hidden; background: var(--placeholder); }
 .slides img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides { display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .slides::-webkit-scrollbar { display: none; }
-.slides img { flex: 0 0 100%; scroll-snap-align: start; }
-.slides img.is-contain { object-fit: contain; background: var(--bg); }
-.slide-dots { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; pointer-events: none; }
-.slide-dots i { width: 18px; height: 3px; background: rgba(246, 245, 241, 0.5); box-shadow: 0 0 0 0.5px rgba(28, 28, 26, 0.35); transition: background 0.3s; }
-.slide-dots i.is-on { background: #f6f5f1; }
+.slides > * { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.exploded { position: relative; background: #e2e1dc; }
+.exploded img, .exploded canvas { display: block; width: 100%; height: auto; }
+.exploded canvas { position: absolute; inset: 0; height: 100%; }
+.slides .exploded { overflow: hidden; }
+.slides .exploded canvas { object-fit: cover; }
+.slide { background: var(--placeholder); }
+/* What the picture is, and the controls to move through them. */
+.slide-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.slide-caption a { text-decoration: underline; text-underline-offset: 3px; }
+.slide-nav { flex: none; display: flex; align-items: center; margin-right: -14px; font-variant-numeric: tabular-nums; }
+.slide-nav button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 19px; cursor: pointer; }
+.slide-nav button:hover { color: #e0461c; }
+.slide-nav button:focus-visible { outline-offset: -4px; }
+.slides img.is-contain { object-fit: contain; background: #fff; }
 .entry-body { display: flex; flex-direction: column; flex: 1; margin-top: 12px; }
 .entry-summary { max-width: 52ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .entry-status { display: flex; gap: 14px; margin-top: auto; padding-top: 14px; max-width: 52ch; font-size: 14px; line-height: 1.5; }
 .entry-status span { flex: none; width: 52px; color: var(--muted); }
-.entry-links { display: flex; flex-wrap: wrap; column-gap: 28px; }
+.entry-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px; }
+.app-store { display: inline-block; }
+.app-store img { width: 132px; height: 44px; }
+.entry-links .app-store { margin-top: 20px; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+.project-links .explore { margin: 0; }
 .explore {
   display: inline-flex;
   align-items: baseline;
@@ -440,6 +456,18 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
 .figure figcaption { margin-top: 12px; max-width: 72ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .figure figcaption .mono { display: block; margin-bottom: 4px; color: var(--text); }
 .figure-zoom { display: block; cursor: zoom-in; }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer::backdrop { background: var(--bg); }
+.viewer-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 20px; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+.viewer-bar button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.viewer-pane { flex: 1; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; }
+.viewer-pane img { margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: zoom-in; }
+.viewer-pane img.is-big { flex: none; width: max(280vw, 1100px); max-width: none; max-height: none; cursor: zoom-out; }
+@media (min-width: 900px) { .viewer-pane img.is-big { width: max(160vw, 1800px); } }
+.explode-toggle { min-height: 44px; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; }
+.board-title { margin-top: 72px; padding: 14px 0 28px; border-top: 1px solid var(--text); font-family: var(--display); font-size: clamp(32px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; }
+.board-title + .chapter { border-top: 0; padding-top: 0; }
 .figure-zoom-link { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
 .figure-video video { width: 100%; max-width: 360px; aspect-ratio: 9 / 16; object-fit: cover; background: var(--dark); }
 .figure-video.is-wide video { max-width: none; aspect-ratio: 16 / 9; }
@@ -508,6 +536,21 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
 }
 .next-project a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 
+/* Even line breaks: no single words left on the last line. */
+h1, h2, h3, .lede { text-wrap: balance; }
+p, dd, figcaption, .bullets li { text-wrap: pretty; }
+
+/* Fingers: every link that stands on its own is at least 44px tall. */
+@media (hover: none), (max-width: 900px) {
+  .header nav a { padding: 14px 0; }
+  .explore { padding: 13px 0; margin-top: 12px; }
+  .contact-links a { padding: 13px 0; }
+  .back-link { padding: 14px 0; }
+  .cta { padding: 12px 0; }
+  .next-project a { padding: 8px 0; }
+  button.figure-zoom-link { display: inline-block; padding: 8px 0; margin: -8px 0; }
+}
+
 /* Tablet: keep the hero side by side, with equal columns */
 @media (max-width: 900px) {
   .hero { padding-top: calc(var(--header) + 32px); }
@@ -551,12 +594,14 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
   :root { --gutter: 20px; }
   .header .wide-only { display: none; }
   .header .narrow-only { display: inline; }
-  .header nav { gap: 22px; }
-  .header nav a { font-size: 14px; }
+  .header-inner { gap: 12px; }
+  .header nav { gap: 16px; }
+  .header nav a { padding: 14px 0; font-size: 14px; }
   /* Phone hero: the composition opens the page and sits on its own ink rule, then the
      intro reads as a single comfortable column. */
   .hero { padding-top: calc(var(--header) + 20px); }
-  .hero-grid { row-gap: 26px; }
+  .hero-grid { row-gap: 20px; }
+  .wide-facts { display: none !important; }
   .hero-frame { width: 78%; }
   .hero-hello { margin-bottom: 12px; font-size: 34px; }
   .hero-intro { font-size: 16.5px; line-height: 1.55; }
@@ -567,22 +612,22 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
 
   /* The step, scaled down: a corner of the ink rule (across, then down) frames the
      work heading, echoing the stepped line on larger screens. */
-  .work-lead { margin-top: 16px; padding: 14px 0 0 14px; border-top: 1px solid var(--text); border-left: 1px solid var(--text); }
-  .work-lead h2 { font-size: 26px; }
-  .work { padding: 28px 0 40px; }
+  .work-lead { margin-top: 4px; padding: 14px 0 0 14px; border-top: 1px solid var(--text); border-left: 1px solid var(--text); }
+  .work-lead h2 { font-size: 33px; }
+  .work { padding: 20px 0 40px; }
 
   /* Project cards: compact, one clear block each, separated by a hairline. */
   .entries { row-gap: 0; }
   .entry + .entry { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--rule); }
   .slides img { aspect-ratio: 3 / 2; }
-  .entry-meta { margin-top: 14px; gap: 10px; }
+  .entry-meta { margin-top: 4px; gap: 10px; }
   .entry-category { font-size: 10.5px; letter-spacing: 0.06em; }
   .entry-title { margin-top: 8px; font-size: 30px; }
   .entry-body { margin-top: 10px; }
   .entry-summary { font-size: 15.5px; line-height: 1.55; }
   .entry-status { padding-top: 12px; font-size: 13.5px; }
-  .explore { margin-top: 12px; padding: 8px 0; }
-  .slide-dots { left: 12px; bottom: 12px; }
+  .explore { margin-top: 6px; }
+  .entry-links .app-store { margin-top: 10px; }
 
   .recognition { padding-bottom: 64px; }
   .recognition li { grid-template-columns: 1fr; padding: 14px 0; }
@@ -613,7 +658,7 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
   .body { font-size: 16px; }
   .next-project { padding-bottom: 24px; }
 
-  .back-link { margin-bottom: 36px; }
+  .back-link { margin-bottom: 20px; }
   .story-note { margin-top: 64px; }
   .chapter { padding: 28px 0 52px; }
   .chapter-media { margin-top: 24px; }

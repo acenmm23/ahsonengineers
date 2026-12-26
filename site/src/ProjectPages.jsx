@@ -1,6 +1,8 @@
-import { links, media, betterkeyVideos, robotVideos, projects, projectBySlug } from './content.js'
-import { Header, Contact, Figure, Video, Arrow, Facts } from './components.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { links, media, betterkeyVideos, robotVideos, projects, projectBySlug } from './content.jsx'
+import { Header, Contact, Figure, Video, Arrow, Facts, AppStoreBadge } from './components.jsx'
 import DiodeChart from './DiodeChart.jsx'
+import Exploded from './Exploded.jsx'
 
 function ProjectHead({ project, lede, children }) {
   const index = projects.indexOf(project) + 1
@@ -52,6 +54,43 @@ function ProjectLayout({ project, children }) {
   )
 }
 
+// Opens once when it scrolls into view, then the button takes over. Phones get the upright view.
+function ExplodedFigure() {
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [tall, setTall] = useState(() => window.matchMedia('(max-width: 700px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 700px)')
+    const change = () => setTall(mq.matches)
+    mq.addEventListener('change', change)
+    const load = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); load.disconnect() } }, { rootMargin: '300px' })
+    const play = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOpen(true); play.disconnect() } }, { threshold: 0.6 })
+    load.observe(ref.current)
+    play.observe(ref.current)
+    return () => { mq.removeEventListener('change', change); load.disconnect(); play.disconnect() }
+  }, [])
+  return (
+    <figure className="figure">
+      <div ref={ref}>
+        <Exploded
+          view={tall ? 'tall' : 'wide'}
+          open={open}
+          load={near}
+          alt="Render of the V11 lock separated into its parts: door plate, coupling, housing, motor, circuit board, battery holders, two batteries, inner cover and lid"
+        />
+      </div>
+      <button type="button" className="explode-toggle" onClick={() => setOpen((v) => !v)}>
+        {open ? 'Put it back together' : 'Take it apart'}
+      </button>
+      <figcaption>
+        <span className="mono">CAD render · V11</span>
+        The mounting plate and coupling to the deadbolt, the housing, then the motor, circuit board, batteries, inner cover and lid.
+      </figcaption>
+    </figure>
+  )
+}
+
 export function BetterKeyPage() {
   const project = projectBySlug.betterkey
   const nowClips = betterkeyVideos.filter((v) => v.chapter === 'now')
@@ -94,9 +133,10 @@ export function BetterKeyPage() {
         }
       >
         <p>
-          V1 was built from development boards. V2 replaces them with two boards I designed: a{' '}
-          <a href={projectBySlug['rf-pcb'].href}>four-layer receiver</a> for the lock and a two-layer
-          board for the fob. After they were laid out, I went back through them to bring the cost
+          V1 was built from development boards. V2 replaces them with two boards I designed: a four-layer
+          receiver for the lock and a two-layer
+          board for the fob. The{' '}
+          <a href={projectBySlug['rf-pcb'].href}>electronics page</a> goes through both. After they were laid out, I went back through them to bring the cost
           down, and redesigned the enclosure with manufacturing in mind.
         </p>
         <p>
@@ -106,6 +146,14 @@ export function BetterKeyPage() {
         </p>
         <p>
           <a href={links.betterkey} target="_blank" rel="noreferrer">Try the demo at thebetterkey.com <Arrow /></a>
+        </p>
+      </Chapter>
+
+      <Chapter stage="Inside" title="Everything has to share one small box" wide media={<ExplodedFigure />}>
+        <p>
+          The batteries sit on either side of the motor, so the circuit board is a U that wraps around
+          it. The lid slides off to change the batteries without taking anything off the door. Each of
+          those choices depended on the others, so the board and the enclosure were designed together.
         </p>
       </Chapter>
 
@@ -199,160 +247,247 @@ export function BetterKeyPage() {
 
 export function RfPcbPage() {
   const project = projectBySlug['rf-pcb']
+  const full = '(max-width: 900px) 100vw, 1320px'
   return (
     <ProjectLayout project={project}>
       <ProjectHead
         project={project}
-        lede="The board that turns theBetterKey from a bench of modules into one thing that fits behind a door."
+        lede="One board on your key, one board on your door, and a radio link between them."
       >
         <p className="body">
-          This is the lock-side receiver for theBetterKey V2. It listens for the fob over a 2.4 GHz
-          radio, runs off two CR123A cells, and drives the worm-gear motor that turns the deadbolt.
-          The first layout was a 64 × 21 mm strip with the battery pack wired in separately. This one
-          is a 62 × 62 mm U that carries both battery holders and leaves the middle open for the motor.
+          The story of the product, from the idea to the enclosure and prototypes, is on{' '}
+          <a href={projectBySlug.betterkey.href}>its own page</a>. This page is the electrical side. V1 ran on
+          development boards. For V2 I designed two boards in KiCad, a receiver that turns the lock and
+          a transmitter small enough to live on a key.
         </p>
         <Facts items={[
-          ['Board', '62 × 62 mm, 4 layers, 49 fitted parts'],
-          ['Radio', 'Ebyte E73-2G4M08S1C module (Nordic nRF52840) with an integrated antenna'],
-          ['Power', 'Two CR123A cells in series, fuse, reverse-polarity diode and TI LM73100 controlled startup, then a TI TPS629203 buck to 3.3 V'],
-          ['Motor', 'TI DRV8213 driver with stall detection for the 6 V worm-gear motor'],
-          ['Status', 'Schematic and layout done in KiCad 9 with zero DRC and ERC errors. In pre-fabrication review; not built or tested yet.'],
-          ['Part of', <a href={projectBySlug.betterkey.href}>theBetterKey <Arrow /></a>],
+          ['Receiver', '62 × 62 mm, 4 layers. nRF52840 radio module, DRV8213 motor driver, two CR123A cells'],
+          ['Transmitter', '19 × 32.8 mm, 2 layers, 0.8 mm thick. nRF52805 radio module, one CR2016 coin cell'],
+          ['Checks', 'Zero KiCad errors on both boards, and a second review of each in Flux'],
+          ['Status', 'Designed and routed. Neither board has been built, powered on or tested yet, and the firmware still has to be written.'],
         ]} />
       </ProjectHead>
 
       <Figure
         className="figure-lead"
-        image={media.pcb3d}
-        sizes="(max-width: 900px) 100vw, 1320px"
-        alt="3D render of the U-shaped 62 by 62 millimetre board at an angle: radio module pads at the top left, power and motor electronics across the top right, and two battery positions running down either side of the motor opening"
-        label="Routed board · 3D"
-        caption="Radio at the top left, power and motor electronics along the top right, and a battery position on each side of the motor opening. The radio module, inductor and battery holders have no 3D models yet, so they show as bare pads."
+        image={media.boardsPair}
+        sizes={full}
+        alt="Top views of both boards at the same scale: a U-shaped receiver with electronics across the top and a battery position on each leg, and a much smaller transmitter with two button positions"
+        label="Receiver and transmitter · same scale"
+        caption="KiCad renders. The radio modules, buttons and battery holders have no 3D models, so they show as bare pads."
         eager
       />
 
-      <p className="story-note mono">How it works, in order</p>
+      <h2 className="board-title">The receiver</h2>
 
       <Chapter
-        stage="01 · Schematic"
-        title="Start from what the board has to do"
+        stage="System"
+        title="Listen, turn the lock, know when to stop"
+        wide
+        media={
+          <Figure
+            image={media.pcbBlock}
+            zoomable
+            sizes={full}
+            alt="Block diagram: two CR123A cells feed a protection block, then the battery rail splits to a 3.3 V buck converter powering the radio and MCU, a battery-sense divider, the DRV8213 motor driver for the 6 V worm-gear motor, and a brake dump circuit"
+            label="Receiver · block diagram"
+            caption="How power and signals move through the board."
+          />
+        }
+      >
+        <p>
+          The receiver waits for the key, then drives a 6 V worm-gear motor that turns the deadbolt.
+          The radio and the motor share the same two batteries, and most of the design is about
+          keeping them from upsetting each other.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Power" title="Protect the batteries from the motor">
+        <p>
+          Power goes through a fuse, a reverse-polarity diode and a controlled startup chip before it
+          reaches anything else. A buck converter then makes a steady 3.3 V for the radio.
+        </p>
+        <p>
+          A motor can push energy back into the supply when it stops, and these cells are not
+          rechargeable. The diode keeps that energy out of them. If it raises the motor supply to about
+          7.9 V, a detector switches in a 7.5 Ω resistor to burn it off.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="Motor"
+        title="A jam might not look like a jam"
+        wide
+        media={
+          <Figure
+            image={media.pcbMotor}
+            zoomable
+            sizes={full}
+            alt="Schematic sheet for the DRV8213 motor driver, with its current-sense resistor, stall timing capacitor, reference divider, fault and stall outputs, and motor connector"
+            label="Receiver · motor driver schematic"
+            caption="R16 sets the current limit and C17 sets how long the driver waits before calling a stall."
+          />
+        }
+      >
+        <p>
+          The DRV8213 measures motor current without a separate sense resistor in the motor path. I set
+          it to limit at about 620 mA. If the current stays there for about 65 ms, longer than a normal
+          start should take, it shuts the motor off and tells the processor. Faults have their own
+          signal.
+        </p>
+        <p>
+          The catch is weak batteries. The motor draws about 650 mA stalled at 6 V. If the supply sags to
+          5.5 V, I estimate a stall of about 580 mA, which is below the limit, so the driver might never
+          notice. The firmware also needs a hard time limit on every move. The board has no position
+          sensor, so it cannot assume where the bolt is.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="Layout"
+        title="Build the board around the motor and batteries"
         wide
         media={
           <>
-          <Figure
-            image={media.pcbBlock}
-            sizes="(max-width: 900px) 100vw, 1320px"
-            alt="Block diagram: two CR123A cells feed a protection block, then the battery rail splits to a 3.3 V buck converter powering the radio and MCU, a battery-sense divider into the MCU's ADC, the DRV8213 motor driver for the 6 V worm-gear motor, and a brake dump circuit. SWD pads connect to the MCU, which controls the motor driver."
-            label="Block diagram"
-            caption="How power and signals move through the board. The dashed box is off-board."
-          />
-          <Figure
-            image={media.pcbSchematic}
-            zoomable
-            sizes="(max-width: 900px) 100vw, 1320px"
-            alt="Schematic sheet for the nRF52840 radio module, SWD programming pads, battery-voltage divider and test LED"
-            label="Schematic · radio and programming"
-            caption="The radio module with its programming pads, decoupling and battery-voltage measurement. The pads are mapped for programming from a Nordic nRF54L15 development kit."
-          />
+            <Figure
+              image={media.pcbLayout}
+              zoomable
+              sizes={full}
+              alt="Top copper layer of the routed receiver in red, inside the U-shaped board outline"
+              label="Receiver · top copper"
+              caption="The empty area at the top left is kept clear for the antenna."
+            />
+            <Figure
+              image={media.pcbGround}
+              zoomable
+              sizes={full}
+              alt="The first inner layer as one continuous ground fill in the shape of the board, with a rectangular cut-out at the top left under the antenna"
+              label="Receiver · ground layer"
+              caption="One unbroken ground plane under the parts, with the same corner cut out."
+            />
           </>
         }
       >
         <p>
-          The circuit is split into four sheets: battery and 3.3 V regulation, the radio module with
-          its programming pads, the motor driver, and power protection.
+          My first layout was a 64 × 21 mm strip with the batteries wired in separately. This one is a U
+          that carries both batteries and leaves the middle open for the motor. It is a bigger board,
+          but it means fewer wires to route and assemble.
         </p>
         <p>
-          A motor can push energy back into the supply when it stops, and these cells are not
-          rechargeable. The input diode blocks that current from reaching them, and a separate
-          detector switches in a 7.5 Ω resistor to burn it off if the motor rail climbs to about 7.9 V.
+          The radio sits in one top corner and the motor supply in the other. The noisiest trace on the
+          board, the buck converter's switch node, is about 4 mm long and never changes layers. Four
+          layers let me keep one of them as solid ground, and copper stays off every layer under the
+          antenna.
         </p>
       </Chapter>
 
+      <h2 className="board-title">The transmitter</h2>
+
       <Chapter
-        stage="02 · Placement"
-        title="Build the board around the motor and batteries"
+        stage="Packaging"
+        title="A radio that fits on a key"
         wide
         media={
-          <Figure
-            image={media.pcbPlacement}
-            sizes="(max-width: 900px) 100vw, 1320px"
-            alt="Component outlines and pads on the U-shaped board with no traces, showing the electronics across the top and pads for a battery holder on each leg"
-            label="Placement · 62 × 62 mm"
-            caption="Parts only, no traces. The electronics sit across the top, with a battery holder on each leg."
-          />
+          <>
+            <Figure
+              image={media.transmitter3d}
+              sizes={full}
+              alt="Angled render of the small transmitter board, with a notch in the upper right, two button positions marked lock and unlock, a status LED and programming pads"
+              label="Transmitter · render"
+              caption="The notch at the upper right makes room for the keyring hole."
+            />
+            <Figure
+              image={media.transmitterBlock}
+              zoomable
+              sizes={full}
+              alt="Block diagram: a CR2016 coin cell feeds a set of capacitors and then the nRF52805 radio module, with two buttons, a status LED and programming pads, and a radio link to the receiver"
+              label="Transmitter · block diagram"
+              caption="Eleven parts, and a battery holder that is wired in by hand."
+            />
+          </>
         }
       >
         <p>
-          The outline follows the enclosure: one cell on each side and the motor between them. That
-          leaves a band across the top for the electronics. The radio goes in the top-left corner so
-          its antenna sits at the board edge, away from the motor supply parts on the right. The motor
-          pads are at the top of the opening, and six SWD pads sit beside the radio for a pogo-pin
-          fixture.
+          The fob has to hold the head of a real house key, a coin cell, two buttons and this board
+          inside a 26 × 36 × 12 mm case. So the board is thin, has parts on one side only, and uses a
+          smaller radio module than the receiver. It is programmed through six bare pads, because even a
+          tiny connector would take up space.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Coin cell" title="No regulator, on purpose">
+        <p>
+          The radio runs straight from the 3 V cell. That saves space and parts, and avoids the power a
+          regulator would use. The trade-off is that the module is only guaranteed its full output at
+          3.3 V or more, so I can't promise a range yet.
+        </p>
+        <p>
+          Coin cells also struggle with short bursts of current, which is exactly what a radio asks
+          for. I put 47 µF, 10 µF and 100 nF capacitors next to the module to help. A cold or
+          nearly empty cell is the first thing I want to measure.
         </p>
       </Chapter>
 
       <Chapter
-        stage="03 · Routing"
-        title="Keep the noisy and high-current paths short"
+        stage="Antenna"
+        title="A metal key is a bad neighbor"
         wide
         media={
           <Figure
-            image={media.pcbLayout}
+            image={media.transmitterLayout}
             zoomable
-            sizes="(max-width: 900px) 100vw, 1320px"
-            alt="Top copper layer of the routed board in red, inside the U-shaped board outline"
-            label="Routed layout · top copper"
-            caption="The top copper layer, exported from KiCad. The empty area at the top left is the antenna keep-out."
+            sizes={full}
+            alt="Front copper in red and back copper in blue for the transmitter, both stopping short of the top of the board where the antenna sits"
+            label="Transmitter · front and back copper"
+            caption="Both layers stop before the top edge, where the antenna sits."
           />
         }
       >
         <p>
-          The buck converter's switch node is the noisiest net on the board, so it stays on the top
-          layer, about 4 mm long, with no vias. The motor outputs run mostly at 0.8 mm wide, while
-          most logic signals use 0.15 to 0.2 mm.
-        </p>
-        <p>
-          Sixteen vias land inside solder pads, which can pull solder away during assembly. Those need
-          to be filled and capped by the fabricator, so that requirement goes out with the order files.
+          Metal near an antenna weakens it, and this antenna shares a case with a key, a keyring and a
+          battery. I moved the module 2 mm up and 1.5 mm across to get it further from the key, and kept
+          copper off the full width of the board around the antenna. In CAD that leaves about 4.5 mm to
+          the key and 3.7 mm to the battery holder. Whether that is enough is a question for the real thing.
         </p>
       </Chapter>
 
-      <Chapter
-        stage="04 · RF"
-        title="Keep copper away from the antenna"
-        wide
-        media={
-          <Figure
-            image={media.pcbGround}
-            sizes="(max-width: 900px) 100vw, 1320px"
-            alt="The first inner layer as one continuous ground fill in the shape of the board, with a rectangular cut-out at the top left under the antenna"
-            label="Inner layer 1 · ground plane"
-            caption="One continuous ground plane, with the antenna keep-out cut from the top-left corner."
-          />
-        }
-      >
+      <h2 className="board-title">Getting them made</h2>
+
+      <Chapter stage="Manufacturing" title="What the factory needs to know">
         <p>
-          The first inner layer is a solid ground plane with no traces on it, which gives signals a
-          short return path. Under the module's antenna, a keep-out area blocks copper on all four
-          layers. What still has to be checked is how the batteries, enclosure and the metal of the
-          lock affect the radio once everything is assembled.
+          The receiver has sixteen vias that land inside solder pads. Left open, they can pull solder
+          away from the part, so they have to be filled and capped with copper. That is an extra process
+          and an extra cost, and it goes out as a written requirement with the order. The transmitter
+          was laid out to avoid it.
+        </p>
+        <p>
+          I also went back through both designs to bring the cost down. The battery holders and motor
+          wires are soldered by hand on this first round.
         </p>
       </Chapter>
 
-      <Chapter stage="05 · Checks" title="Zero errors before anything is ordered">
+      <Chapter stage="Next" title="The first time I turn them on">
         <p>
-          KiCad reports zero design-rule violations, zero electrical-rule violations and zero
-          unconnected pads, and the schematic and board match. That proves the files are consistent.
-          It does not prove the board works, which is what the first prototype is for.
+          Zero errors in KiCad means the files agree with each other. It doesn't mean the boards work.
+          The plan is a small first batch, starting on a current-limited bench supply with the motor
+          disconnected from any door.
         </p>
-      </Chapter>
-
-      <Chapter stage="Next" title="Order it, then test it">
-        <p>
-          The design is in review before the first boards are ordered. On the first prototype I'll
-          check motor start-up and stall current, what the supply does when the motor stops, and radio
-          range through the enclosure.
-        </p>
+        <ol className="steps">
+          {[
+            ['Power', 'Check the 3.3 V supply and make sure the motor never twitches on startup or reset.'],
+            ['Programming', 'Load firmware onto both boards and confirm they can always be recovered.'],
+            ['Motor', 'Run it both ways, then jam it on purpose. Compare the real current limit and timing with the design.'],
+            ['Stopping', 'Watch the supply on a scope while the motor stops and reverses, to see whether the energy dump does its job.'],
+            ['Batteries', 'Repeat with fresh, cold and nearly empty cells, on both boards.'],
+            ['Radio', 'Measure range with the case closed, a key in the fob and the lock on a door.'],
+          ].map(([name, text], i) => (
+            <li key={name}>
+              <span className="mono step-no">{String(i + 1).padStart(2, '0')}</span>
+              <span className="step-name">{name}</span>
+              <span className="step-text">{text}</span>
+            </li>
+          ))}
+        </ol>
       </Chapter>
     </ProjectLayout>
   )
@@ -642,16 +777,21 @@ export function LittlefolioPage() {
     <ProjectLayout project={project}>
       <ProjectHead project={project} lede="Built for a problem close to home.">
         <p className="body">
-          Littlefolio is an iOS and web app for the paperwork behind a home daycare: attendance,
-          billing and records. It started with watching my mom run hers. I piloted it there, then
-          launched it on the web and the App Store. It was called Little Ledger until December 2026.
+          Littlefolio is an iPhone, iPad and web app for the paperwork behind a home daycare:
+          attendance, billing and records. It started with watching my mom run hers. I piloted it
+          there, then launched it on the web and the App Store. It was called Little Ledger until
+          December 2026.
         </p>
+        <div className="project-links">
+          <AppStoreBadge href={links.littlefolioAppStore} />
+          <a className="explore" href={links.littlefolio} target="_blank" rel="noreferrer">Open the web app <Arrow /></a>
+        </div>
         <Facts items={[
           ['For', 'Home daycares, usually one provider and maybe an assistant'],
-          ['Built with', 'Next.js, Supabase with row-level security, Stripe; SwiftUI for iOS'],
-          ['Status', 'On the App Store since December 2026, and live on the web.'],
-          ['Website', <a href={links.littlefolio} target="_blank" rel="noreferrer">mylittlefolio.com <Arrow /></a>],
-          ['iPhone', <a href={links.littlefolioAppStore} target="_blank" rel="noreferrer">App Store <Arrow /></a>],
+          ['My part', 'All of it: design, code, launch, pricing and outreach'],
+          ['Built with', 'SwiftUI for iPhone and iPad, Next.js for the web, Supabase behind both'],
+          ['Price', 'First month free, then $14.99 a month with everything included'],
+          ['Status', 'On the App Store since December 2026, and live on the web. Early days for customers.'],
         ]} />
       </ProjectHead>
 
@@ -712,36 +852,123 @@ export function LittlefolioPage() {
           phone, at the end of a long day.
         </p>
       </Chapter>
+
+      <Chapter
+        stage="How it's built"
+        title="Two apps, one set of records"
+        media={
+          <Figure
+            image={media.littlefolioWeb}
+            zoomable
+            sizes="(max-width: 900px) 100vw, 880px"
+            alt="Littlefolio's Reports page in a web browser, with a year of billing for a sample daycare and links to attendance, sleep and tax records"
+            label="Web app"
+            caption="Reports on the web. The daycare and every number in it are made up."
+          />
+        }
+      >
+        <p>
+          The website is Next.js. My first plan for the iPhone was to wrap that website in an app shell,
+          but I ended up writing it in SwiftUI. Both use the same Supabase database, so a parent can sign
+          a child in on an iPad and the provider can make the bill on a laptop.
+        </p>
+        <p>
+          Sharing one database was harder than sharing one design. At one point the two apps stored the
+          end of a billing period differently: one saved the last day, the other saved the day after. I
+          had to write down exactly what each record means and make both apps follow it, without
+          changing any bill that already existed.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Privacy" title="These are other people's children">
+        <p>
+          The records include children's names, schedules and parents' signatures. Every daycare's rows
+          are separated by rules in the database itself, so a mistake in the app should not be enough to
+          show one provider another's families. The app never gets to say which daycare it belongs to.
+          The server works that out from who is signed in.
+        </p>
+        <p>
+          The release checklist uses two accounts. Signed in as the second, I try to read, change and
+          delete the first one's records and open its files. If anything comes back, it doesn't ship.
+        </p>
+      </Chapter>
+
+      <h2 className="board-title">Building it was the first half</h2>
+
+      <Chapter stage="App Review" title="Three months to get through the door">
+        <p>
+          I first submitted the app in September. Apple sent it back several times before approving it
+          on December 14. An app that works is only part of what they look at. If it offers Google
+          sign-in, it needs Sign in with Apple too. Anyone who makes an account has to be able to delete
+          it inside the app. The reviewer needs a working demo account and a clear explanation of who
+          the app is for.
+        </p>
+        <p>The update that renamed it Littlefolio was approved a week later.</p>
+      </Chapter>
+
+      <Chapter stage="Payments" title="Two ways to pay, one subscription">
+        <p>
+          I planned to take payments only through Stripe on the website. The iPhone app now has its own
+          subscription through Apple, which works differently and reports back differently. A provider
+          can pay either way and it has to unlock the same account on every device.
+        </p>
+        <p>
+          Most of the work was in the unusual cases: a card that fails, a refund, a free month that has
+          already been used, or someone who starts checking out on the website and then subscribes on
+          their phone. They should not end up paying twice.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Price" title="One price, because it's one person">
+        <p>
+          There is one plan: the first month free, then $14.99 a month with every feature. The person
+          choosing it is usually also the one cooking lunch, so I didn't want them working out which tier
+          they need.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Finding customers" title="Nobody was waiting for it">
+        <p>
+          Being on the App Store doesn't mean anyone finds you. I have been calling home daycare
+          providers, and I tried a small first batch of emails. Email turned out to be its own
+          engineering problem. You need a separate sending address with a good reputation, a list of who
+          has already heard from you, and a way for people to say no that always works.
+        </p>
+        <p>
+          It is too early to say what works. The calls are worth it either way, because they also
+          decide what I build next.
+        </p>
+      </Chapter>
     </ProjectLayout>
   )
 }
 
 export function SeymourPage() {
   const project = projectBySlug.seymour
+  const full = '(max-width: 900px) 100vw, 1320px'
   return (
     <ProjectLayout project={project}>
       <ProjectHead project={project} lede="An exhibit has to survive kids, water and a whole day with nobody watching it.">
         <p className="body">
-          For my senior capstone, our team is building two hands-on exhibits for the Seymour Marine
-          Discovery Center in Santa Cruz. One lets visitors make a storm and protect a beach from it.
-          The other shows how groundwater moves. I manage the project across both exhibits and own
-          the electrical and water systems that they run on.
+          The Seymour Center is a marine science center on the coast in Santa Cruz. For my senior
+          capstone, our team is designing two hands-on exhibits for its visitors. One lets people make a
+          storm and protect a beach from it. The other shows how groundwater moves. I manage the project
+          across both exhibits and own the electrical and water systems that they run on.
         </p>
         <Facts items={[
           ['For', 'Seymour Marine Discovery Center, UC Santa Cruz'],
           ['My role', 'Project management, electrical systems, power distribution, water systems, and integration across both exhibits'],
-          ['Status', 'In development, 2026–2027. The concept and success criteria are drafted; my systems have not been built or tested yet.'],
+          ['Status', 'In development, 2026–2027. The concept and success criteria are drafted; nothing has been built or tested yet.'],
         ]} />
       </ProjectHead>
 
       <Figure
         className="figure-lead"
-        image={media.seymourSystem}
-        zoomable
-        sizes="(max-width: 900px) 100vw, 1320px"
-        alt="Overview diagram: a DC supply and protected distribution feed power to the wave and aquifer exhibits, while water fill, pumps, filters and a drain serve both"
-        label="System overview · concept"
-        caption="How power and water reach the two exhibits."
+        image={media.seymourCoast}
+        sizes={full}
+        alt="The Seymour Center's low gabled buildings on a green bluff above the ocean, with waves reaching the cliffs"
+        label="The Seymour Center"
+        caption={<>The coast in the exhibit is right outside the building. Photo: <a className="figure-zoom-link" href="https://commons.wikimedia.org/wiki/File:Sunrise_view_from_the_Seymour_Center_@_Long_Marine_Lab_(2126867065).jpg" target="_blank" rel="noreferrer">Smart Destinations</a>, <a className="figure-zoom-link" href={links.ccBySa} target="_blank" rel="noreferrer">CC BY-SA 2.0</a>, cropped.</>}
         eager
       />
 
@@ -752,10 +979,82 @@ export function SeymourPage() {
           someone who walks up, plays for a minute and moves on.
         </p>
         <p>
-          In the wave exhibit, a visitor turns a knob to make bigger waves and a crank to raise a
-          reef. Pressure sensors before and after the reef measure the waves, and lights show the
-          difference. If the waves reach the beach too hard, the rocks start to slide. A button puts
-          the beach back for the next person.
+          So we start with the one thing a visitor should notice, and then work out what they need to
+          turn, press or see for that to happen.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="Exhibit 1 · Waves"
+        title="Can you protect the coast?"
+        wide
+        media={
+          <>
+            <Figure
+              image={media.seymourWaveFront}
+              zoomable
+              sizes={full}
+              alt="Concept drawing of the wave tank from the front: a wave paddle, a floating wave display, an adjustable reef, a sensor near the shore, and a rocky beach with a house, above a panel with storm power, reef height and beach reset controls"
+              label="Concept drawing · front"
+              caption="Our V10 concept, not to scale. The sizes and the rock mechanism still have to be tested."
+            />
+            <Figure
+              image={media.seymourWaveOblique}
+              zoomable
+              sizes={full}
+              alt="Concept drawing of the wave tank from above at an angle, with the reef running across the full width of the tank"
+              label="Concept drawing · from above"
+              caption="The reef spans the tank, so waves have to go over it instead of around it."
+            />
+          </>
+        }
+      >
+        <p>
+          A visitor turns one control to make bigger waves and another to raise the reef. Pressure
+          sensors before and after the reef measure the waves, and two light displays show the
+          difference. If the waves reach the beach too hard, the rocks start to slide toward the sea. A
+          button puts the beach back for the next person.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Exhibit 2 · Groundwater" title="Showing what happens underground">
+        <p>
+          The second exhibit is about aquifers, the water held in the ground beneath us. It has to
+          speed up something slow and open up something hidden. It shares its power, pumps and filters
+          with the wave tank, which is where my part of the work comes in.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="Systems"
+        title="One power and water system for both"
+        wide
+        media={
+          <>
+            <Figure
+              image={media.seymourSystem}
+              zoomable
+              sizes={full}
+              alt="Overview diagram: a DC supply and protected distribution feed power to the wave and aquifer exhibits, while water fill, pumps, filters and a drain serve both"
+              label="System overview · concept"
+              caption="How power and water reach the two exhibits. The dark boxes are my part."
+            />
+            <Figure
+              image={media.seymourWaveSignals}
+              zoomable
+              sizes={full}
+              alt="Block diagram of the wave exhibit: two pressure sensors and the visitor controls feed a microcontroller board, which drives two LED displays, the wave generator and the erosion mechanism"
+              label="Wave exhibit · sensors and controls"
+              caption="Everything marked Vin has to come out of the same power budget."
+            />
+          </>
+        }
+      >
+        <p>
+          Motors, pumps, sensors, lights and controllers all run from the same supply. I am working out
+          the power budget, how power is distributed, and what protects each branch if something fails.
+          That includes how the sensors and controls connect, so both exhibits come together as one
+          system.
         </p>
       </Chapter>
 
@@ -767,20 +1066,11 @@ export function SeymourPage() {
         </p>
       </Chapter>
 
-      <Chapter stage="Electrical" title="One power system for everything">
-        <p>
-          Motors, pumps, sensors, lights and controllers all run from the same supply. I am working
-          out the power budget, how power is distributed, and what protects each branch if something
-          fails. That includes how the sensors and controls connect, so both exhibits come together
-          as one system.
-        </p>
-      </Chapter>
-
       <Chapter stage="Public use" title="Built for a full day of visitors">
         <p>
           A museum exhibit runs all day around children and water, and the staff have to be able to
           look after it. These are the targets I wrote for our testing. We still need to confirm them
-          with the museum, and the electrical safety checks need faculty and facilities review.
+          with the center, and the electrical safety checks need faculty and facilities review.
         </p>
         <ul className="bullets">
           <li><strong>Safety:</strong> no hazardous voltage anywhere a visitor can reach.</li>
