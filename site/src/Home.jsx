@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { links, media, portrait, projects } from './content.js'
+import { links, media, portrait, projects, recognition } from './content.js'
 import { Header, Contact, Photo, Arrow } from './components.jsx'
 
 // The name is set twice: the real <h1>, and an aria-hidden light copy masked to the
@@ -82,16 +82,17 @@ function Hero() {
             I haven't learned yet.
           </p>
           <p>
-            My build ethos is simple: fail as fast as possible. Get something testable early, see
-            what breaks, and improve the next version. I'd rather discover a flaw today than spend
-            another week optimizing the wrong design.
+            My build ethos is simple: test early, learn fast, and fix problems before they get
+            expensive. I'd rather find a flaw today than spend another week optimizing the wrong
+            design.
           </p>
         </div>
 
         {/* Sits right of the step, on the lower rule, level with "things I've made". */}
         <div className="hero-facts-row">
           <dl className="hero-facts">
-            <div><dt>Studying</dt><dd>B.S. Electrical Engineering, UC Santa Cruz, expected 2027</dd></div>
+            <div><dt>Studying</dt><dd>B.S. Electrical Engineering, UC Santa Cruz, graduating June 2027</dd></div>
+            <div><dt>Open to</dt><dd>Full-time engineering roles from June 2027. <a href={links.resume} target="_blank" rel="noreferrer">Résumé (PDF)</a></dd></div>
             <div><dt>Into</dt><dd>Electronics, embedded systems, hardware, product design</dd></div>
           </dl>
         </div>
@@ -207,6 +208,23 @@ function Work() {
   )
 }
 
+function Recognition() {
+  return (
+    <section className="recognition shell" aria-labelledby="recognition-title">
+      <h2 id="recognition-title" className="section-title">Recognition</h2>
+      <ul>
+        {recognition.map(([what, who, detail]) => (
+          <li key={what + who}>
+            <strong>{what}</strong>
+            <span>{who}</span>
+            <span className="recognition-detail">{detail}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function Journey() {
   return (
     <section className="journey" id="journey" aria-labelledby="journey-title">
@@ -252,6 +270,7 @@ export default function Home() {
       <main>
         <Hero />
         <Work />
+        <Recognition />
         <Journey />
         <Contact />
       </main>

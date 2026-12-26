@@ -19,6 +19,8 @@ export default defineConfig({
         rfPcb: resolve(__dirname, 'site/projects/rf-pcb/index.html'),
         ece118: resolve(__dirname, 'site/projects/ece118/index.html'),
         robot: resolve(__dirname, 'site/projects/robot/index.html'),
+        seymour: resolve(__dirname, 'site/projects/seymour/index.html'),
+        devices: resolve(__dirname, 'site/projects/devices/index.html'),
         littlefolio: resolve(__dirname, 'site/projects/littlefolio/index.html'),
       },
     },

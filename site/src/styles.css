@@ -308,6 +308,39 @@ a:hover .arrow-down { transform: translateY(3px); }
   text-underline-offset: 6px;
 }
 
+/* Recognition */
+.recognition { padding-bottom: 96px; }
+.recognition ul { margin-top: 20px; }
+.recognition li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: 4px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.recognition strong { font-family: var(--display); font-size: clamp(21px, 1.9vw, 27px); line-height: 1.1; letter-spacing: -0.03em; }
+.recognition-detail { color: var(--muted); }
+.hero-facts dd a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* Measured-data chart and tables */
+.project-head + .chapter { margin-top: 64px; }
+.chart { --series: #e0461c; --model: #2a78d6; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
+.chart-legend span, .chart-tip span { display: flex; align-items: center; gap: 8px; }
+.key-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--series, #e0461c); }
+.key-line { flex: none; width: 16px; height: 2px; background: var(--model, #2a78d6); }
+.chart-plot { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.chart svg text { font-size: 15px; fill: var(--muted); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; }
+.chart .model { fill: none; stroke: var(--model); stroke-width: 2; }
+.chart .dot { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+.chart-tip { position: absolute; top: 8%; margin-left: 14px; padding: 10px 12px; background: var(--dark); color: var(--on-dark); font-size: 13px; line-height: 1.6; white-space: nowrap; pointer-events: none; }
+.chart-tip[data-side='left'] { transform: translateX(calc(-100% - 28px)); }
+.chart-tip .tip-x { color: var(--on-dark-muted); }
+.chart details { margin-top: 12px; }
+.chart summary { cursor: pointer; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.data-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 10px 16px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.data-table th { font-weight: 600; color: var(--text); }
+.data-table td { color: var(--muted); }
+.table-scroll { margin: 8px 0 18px; overflow-x: auto; }
+
 /* Creator journey */
 .journey { background: var(--dark); color: var(--on-dark); padding: 128px 0; }
 .journey-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
@@ -550,6 +583,10 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
   .entry-status { padding-top: 12px; font-size: 13.5px; }
   .explore { margin-top: 12px; padding: 8px 0; }
   .slide-dots { left: 12px; bottom: 12px; }
+
+  .recognition { padding-bottom: 64px; }
+  .recognition li { grid-template-columns: 1fr; padding: 14px 0; }
+  .chart svg text { font-size: 22px; }
 
   /* Creator journey: the photo runs edge to edge, like a magazine spread. */
   .journey { padding: 0 0 72px; }

@@ -1,5 +1,6 @@
 import { links, media, betterkeyVideos, robotVideos, projects, projectBySlug } from './content.js'
 import { Header, Contact, Figure, Video, Arrow, Facts } from './components.jsx'
+import DiodeChart from './DiodeChart.jsx'
 
 function ProjectHead({ project, lede, children }) {
   const index = projects.indexOf(project) + 1
@@ -709,6 +710,151 @@ export function LittlefolioPage() {
         <p>
           Each feature has to make sense to a provider who may not be comfortable with software, on a
           phone, at the end of a long day.
+        </p>
+      </Chapter>
+    </ProjectLayout>
+  )
+}
+
+export function SeymourPage() {
+  const project = projectBySlug.seymour
+  return (
+    <ProjectLayout project={project}>
+      <ProjectHead project={project} lede="An exhibit has to survive kids, water and a whole day with nobody watching it.">
+        <p className="body">
+          For my senior capstone, our team is building two hands-on exhibits for the Seymour Marine
+          Discovery Center in Santa Cruz. One lets visitors make a storm and protect a beach from it.
+          The other shows how groundwater moves. I own bench integration, which is the power and
+          water that both of them depend on.
+        </p>
+        <Facts items={[
+          ['Client', 'Seymour Marine Discovery Center, UC Santa Cruz'],
+          ['My part', 'Power distribution and protection, water supply, pumps and filters, drainage, and coordination between the two exhibit teams'],
+          ['Status', 'In development. The concept and success criteria are drafted; my part has not been built or tested yet.'],
+        ]} />
+      </ProjectHead>
+
+      <Figure
+        className="figure-lead"
+        image={media.seymourSystem}
+        zoomable
+        sizes="(max-width: 900px) 100vw, 1320px"
+        alt="Overview diagram: a DC supply and protected distribution feed power to the wave and aquifer exhibits, while water fill, pumps, filters and a drain serve both"
+        label="System overview · concept"
+        caption="How power and water reach the two exhibits."
+        eager
+      />
+
+      <Chapter stage="The exhibit" title="Can you protect the coast?">
+        <p>
+          In the wave exhibit, a visitor turns a knob to make bigger waves and a crank to raise a reef.
+          Pressure sensors before and after the reef measure the waves, and lights show the
+          difference. If the waves reach the beach too hard, the rocks start to slide. A button puts
+          the beach back for the next person.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Requirements" title="Deciding what counts as working">
+        <p>
+          Before choosing parts, I wrote down how we would prove each system works. These are proposed
+          targets. We still need to confirm them with the museum, and the electrical safety checks
+          need faculty and facilities review.
+        </p>
+        <ul className="bullets">
+          <li><strong>Safety:</strong> no hazardous voltage anywhere a visitor can reach.</li>
+          <li><strong>Leaks:</strong> no water in the electrical compartments during a 30-minute run.</li>
+          <li><strong>Refill:</strong> one staff member can top up each exhibit in 5 minutes.</li>
+          <li><strong>Drain:</strong> at least 95% of the water out within 10 minutes.</li>
+          <li><strong>Filters:</strong> catch all large debris and keep at least 90% of the normal flow.</li>
+          <li><strong>Repairs:</strong> any pump or filter out in 5 minutes with ordinary tools.</li>
+        </ul>
+      </Chapter>
+
+      <Chapter stage="Next" title="From concept to bench">
+        <p>
+          Next is a power budget from the real parts, then the first bench tests of the power and
+          water systems. I will add photos and results here as they happen.
+        </p>
+      </Chapter>
+    </ProjectLayout>
+  )
+}
+
+export function DevicesPage() {
+  const project = projectBySlug.devices
+  return (
+    <ProjectLayout project={project}>
+      <ProjectHead project={project} lede="Measure the part, fit the model, then find where the model stops being true.">
+        <p className="body">
+          Two experiments from ECE 171L, the analog electronics lab at UC Santa Cruz. The first pulled
+          the parameters out of a diode. The second compared three ways to copy a current with
+          transistors.
+        </p>
+        <Facts items={[
+          ['Parts', '1N4148 diode, CA3086 transistor array, LM348 op-amps'],
+          ['Tools', 'Keysight oscilloscope, waveform generator and multimeter'],
+          ['Diode result', 'Ideality factor 1.66 ± 0.34 (four bias points); scale current 0.82 ± 0.12 nA (eight points)'],
+        ]} />
+      </ProjectHead>
+
+      <Chapter stage="Diode" title="Where the equation runs out" media={<DiodeChart />}>
+        <p>
+          I swept the diode in 20 steps and used the middle of the curve to work out its scale
+          current. The ideality factor came from a separate test: swap the diode for known resistors
+          until the small-signal response matches, at four bias points.
+        </p>
+        <p>
+          The measured points track the ideal equation through the middle, then fall below it above
+          roughly 0.65 V. At the top of the sweep the equation predicts about 13 mA and the diode
+          carried 8.25 mA. The simple equation leaves out series resistance and self-heating, which
+          matter more as current rises.
+        </p>
+        <p>
+          One of the four bias points gave an ideality factor of 1.16 while the others were 1.77 to
+          1.94. I kept it in the average. The method depends on subtracting two close voltages, so a
+          few millivolts of error moves the answer a lot.
+        </p>
+      </Chapter>
+
+      <Chapter
+        stage="Distortion"
+        title="How small is a small signal?"
+        media={
+          <Figure
+            image={media.scopeFft}
+            sizes="(max-width: 900px) 100vw, 880px"
+            alt="Keysight oscilloscope showing a 25 kHz sine wave and its FFT, with peaks at 25, 50 and 75 kHz"
+            label="Scope capture · 64 mVpp"
+            caption="The purple trace is the FFT. The peaks at 50 and 75 kHz are distortion added by the diode."
+          />
+        }
+      >
+        <p>
+          A diode only looks like a resistor for tiny signals. I drove it at 25 kHz and watched the
+          FFT as the level went up. At 2 mVpp, any distortion was lost in the noise. At 16 mVpp a second
+          harmonic appeared. By 64 mVpp it was obvious, 33 dB below the main tone.
+        </p>
+      </Chapter>
+
+      <Chapter stage="Current mirrors" title="Three ways to copy a current">
+        <p>
+          A current mirror should deliver the same current whatever the output voltage. I swept three
+          designs from near 0 to about 15 V.
+        </p>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead><tr><th>Mirror</th><th>Output ÷ reference</th><th>Output resistance</th></tr></thead>
+            <tbody>
+              <tr><td>Basic</td><td>1.001</td><td>67 kΩ (datasheet estimate 64 kΩ)</td></tr>
+              <tr><td>Base-current compensated</td><td>0.994</td><td>125 kΩ, uncertain</td></tr>
+              <tr><td>Wilson</td><td>0.948</td><td>Above 140 kΩ, limit of my data</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The Wilson mirror was the flattest, as expected. My readings moved in 0.1 mA steps, too
+          coarse to measure its real resistance, which theory puts in the megohms. If I did it again, I
+          would use a larger sense resistor to see smaller changes.
         </p>
       </Chapter>
     </ProjectLayout>

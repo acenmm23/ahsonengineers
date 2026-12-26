@@ -11,8 +11,8 @@ export const links = {
   littlefolio: 'https://mylittlefolio.com',
   littlefolioAppStore: 'https://apps.apple.com/us/app/littlefolio-daycare-app/id6807577244',
   flux: 'https://www.flux.ai',
-  // Add when available. Anything left null is not rendered.
-  resume: null,
+  // No phone number in this version. Anything left null is not rendered.
+  resume: '/Ahson-Momin-Resume.pdf',
 }
 
 const photo = (name, widths, width, height) => ({
@@ -39,6 +39,9 @@ export const media = {
   // Littlefolio's own App Store artwork, set side by side. The names in it are sample data.
   littlefolioCard: photo('littlefolio-card', [1280, 760], 1280, 800),
   littlefolioScreens: photo('littlefolio-screens', [2000, 1000], 2000, 892),
+  // Source is media-originals/seymour/system.html.
+  seymourSystem: photo('seymour-system', [2000, 1000], 2000, 1250),
+  scopeFft: photo('devices-scope-fft', [1536, 800], 1536, 1152),
   labOverhead: photo('lab-overhead', [1206, 700], 1206, 1706),
   // RF receiver PCB (V6 board, nRF52840 + DRV8213): exported from the routed KiCad 9 project
   // with kicad-cli (3D render, layer SVGs and the schematic sheet).
@@ -115,6 +118,17 @@ export const projects = [
     ],
   },
   {
+    slug: 'seymour',
+    href: '/projects/seymour/',
+    title: 'Museum Wave Tank',
+    category: 'Senior Capstone · In Development',
+    disciplines: ['Power Distribution', 'Water Systems', 'Seymour Marine Discovery Center'],
+    summary:
+      'Two hands-on exhibits for the Seymour Marine Discovery Center in Santa Cruz, about coastal waves and groundwater. I own bench integration: the power and water both exhibits run on.',
+    status: 'In development. Success criteria drafted; targets to be confirmed with the museum.',
+    slides: [{ image: media.seymourSystem }],
+  },
+  {
     slug: 'littlefolio',
     href: '/projects/littlefolio/',
     title: 'Littlefolio',
@@ -140,6 +154,17 @@ export const projects = [
       { image: media.schematic, contain: true },
       { image: media.solderSide },
     ],
+  },
+  {
+    slug: 'devices',
+    href: '/projects/devices/',
+    title: 'Device Characterization',
+    category: 'Semiconductor Measurement',
+    disciplines: ['I-V Sweeps', 'Parameter Extraction', 'ECE 171L'],
+    summary:
+      'Bench measurements of a 1N4148 diode and three transistor current mirrors, checked against the diode equation and datasheet values.',
+    status: 'Finished summer 2026.',
+    slides: [{ image: media.scopeFft }],
   },
 ]
 
@@ -178,3 +203,21 @@ export const robotVideos = {
     caption: 'Following the tape around the edge of the field toward the next tower.',
   },
 }
+
+// Shown between the projects and the creator journey.
+export const recognition = [
+  ['1st place', 'AI + MCP Hardware Hackathon', '$1,000 prize'],
+  ['1st place', 'UCSC Ideathon', '$1,000 prize, for theBetterKey'],
+  ['Sponsored', 'Flux AI', 'PCB design software and prototype manufacturing'],
+  ['400K+ views', '@ahsonmade', 'Videos about engineering and building products'],
+  ['100+ conversations', 'theBetterKey', 'With potential customers, before designing V2'],
+]
+
+// 1N4148 forward sweep, ECE 171L Experiment 2, Table 3: [V_D in volts, I_D in mA].
+// Points below 0.42 V are left out: the resistor drop there was too small to trust.
+export const diodeSweep = [
+  [0.42214, 0.025294], [0.45937, 0.044574], [0.48074, 0.069037], [0.51235, 0.133884],
+  [0.54511, 0.268032], [0.56867, 0.445325], [0.60278, 0.905193], [0.62297, 1.401247],
+  [0.64799, 2.380538], [0.67979, 4.476582], [0.69872, 6.437302], [0.70979, 7.912586],
+  [0.7123, 8.251623],
+]

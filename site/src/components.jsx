@@ -105,6 +105,7 @@ export function Header() {
         </a>
         {/* On phones the profile links give way to Contact, keeping the logo centred. */}
         <nav className="header-social" aria-label="Profiles">
+          {links.resume && <a href={links.resume} target="_blank" rel="noreferrer" className="wide-only">Résumé</a>}
           <a href={links.linkedin} target="_blank" rel="noreferrer" className="wide-only">LinkedIn <Arrow /></a>
           <a href={links.instagram} target="_blank" rel="noreferrer" className="wide-only">Instagram <Arrow /></a>
           <a href="/#contact" className="narrow-only">Contact</a>
