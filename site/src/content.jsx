@@ -46,9 +46,6 @@ export const media = {
   // Littlefolio's own App Store artwork, set side by side. The names in it are sample data.
   littlefolioCard: photo('littlefolio-card', [1280, 760], 1280, 800),
   littlefolioScreens: photo('littlefolio-screens', [2000, 1000], 2000, 892),
-  // Littlefolio site ribbons and device cutouts, plus a Gemini laptop with the real web app on its
-  // display. Built by media-originals/littlefolio/devices.html.
-  littlefolioDevices: photo('littlefolio-devices', [1920, 960], 1920, 1200),
   littlefolioWeb: photo('littlefolio-web', [1600, 800], 1600, 1000),
   // Building: Ken Chan. Coast: Smart Destinations. Both CC BY-SA 2.0 on Wikimedia Commons;
   // credit them wherever they appear.
@@ -160,7 +157,6 @@ export const projects = [
     site: { label: 'mylittlefolio.com', href: links.littlefolio },
     appStore: links.littlefolioAppStore,
     slides: [
-      { image: media.littlefolioDevices, caption: 'Web, iPad and iPhone · real screens, sample data' },
       { image: media.littlefolioCard, caption: 'iPhone app · sample data' },
       { image: media.littlefolioWeb, caption: 'Web app · sample data' },
     ],

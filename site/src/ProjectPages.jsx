@@ -797,12 +797,12 @@ export function LittlefolioPage() {
 
       <Figure
         className="figure-lead"
-        image={media.littlefolioDevices}
+        image={media.littlefolioScreens}
         zoomable
         sizes="(max-width: 900px) 100vw, 1320px"
-        alt="Littlefolio on three devices: yearly reports on a laptop, today's attendance on an iPad and November billing on an iPhone"
-        label="Web, iPad and iPhone"
-        caption="Mockup devices, real app. The daycare and its numbers are made up."
+        alt="Five Littlefolio App Store screens: today's attendance, a monthly bill, a parent signing out a child, billing from paper sheets, and assistant accounts"
+        label="App Store screens"
+        caption="The artwork I made for the App Store. The names are sample data."
         eager
       />
 
@@ -828,20 +828,7 @@ export function LittlefolioPage() {
         </p>
       </Chapter>
 
-      <Chapter
-        stage="What it does"
-        title="From sign-in to a finished bill"
-        media={
-          <Figure
-            image={media.littlefolioScreens}
-            zoomable
-            sizes="(max-width: 900px) 100vw, 880px"
-            alt="Five Littlefolio App Store screens: today's attendance, a monthly bill, a parent signing out a child, billing from paper sheets, and assistant accounts"
-            label="App Store screens"
-            caption="The artwork I made for the App Store. The names are sample data."
-          />
-        }
-      >
+      <Chapter stage="What it does" title="From sign-in to a finished bill">
         <ul className="bullets">
           <li><strong>Attendance:</strong> parents sign children in and out on the device, and missed times can be fixed later.</li>
           <li><strong>Billing:</strong> attendance becomes a bill, with custom rates, overtime and billing periods for each family.</li>

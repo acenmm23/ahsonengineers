@@ -41,7 +41,8 @@ function Hero() {
         </filter>
       </svg>
 
-      {/* The intro and the portrait stand on one ink rule; the work starts right below it. */}
+      {/* The ink rule steps: it runs under the intro, rises at the column gap, and carries on under
+          the portrait. The work heading sits beneath the raised part. */}
       <div className="hero-grid">
         <div className="hero-left">
           <div className="hero-frame">
@@ -90,6 +91,15 @@ function Hero() {
               <a href={links.resume} target="_blank" rel="noreferrer">Résumé <Arrow /></a>
             </p>
           </div>
+        </div>
+
+        <div className="work-lead" id="work">
+          <h2 id="work-title" className="work-title">
+            things i've made
+            <svg className="work-arrow" viewBox="0 0 16 36" aria-hidden="true">
+              <path d="M8 0v34M1.5 27.5 8 34l6.5-6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </h2>
         </div>
       </div>
     </section>
@@ -229,13 +239,7 @@ function Entry({ project, index }) {
 
 function Work() {
   return (
-    <section className="work shell" id="work" aria-labelledby="work-title">
-      <h2 id="work-title" className="work-title">
-        things i've made
-        <svg className="work-arrow" viewBox="0 0 16 36" aria-hidden="true">
-          <path d="M8 0v34M1.5 27.5 8 34l6.5-6.5" fill="none" stroke="currentColor" strokeWidth="2" />
-        </svg>
-      </h2>
+    <section className="work shell" aria-labelledby="work-title">
       <ol className="entries">
         {projects.map((p, i) => <Entry key={p.slug} project={p} index={i} />)}
       </ol>
