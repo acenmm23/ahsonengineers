@@ -92,27 +92,17 @@ a:hover .arrow-down { transform: translateY(3px); }
 .header nav a { padding: 10px 0; font-size: 14px; color: var(--muted); transition: color 0.15s; }
 .header nav a:hover { color: var(--text); }
 
-/* Hero
-   Wide screens: a two-column grid. Left, row 1: the intro, its text on the same left
-   edge as the project grid. Left, row 2: the study details, whose bottom border is the
-   lower part of the ink rule. Right, row 1: the name/portrait composition; its
-   wrapper's bottom border is the raised part of the rule, so the torso ends on it.
-   Right, row 2: the work heading, whose left border is the vertical drop. The borders
-   meet at the centre of the column gap (--g / 2), so the step reads as one line. */
+/* Hero: the intro on the left, the name/portrait composition on the right, both standing on
+   one ink rule that runs the full width. The work heading starts straight below it. */
 .hero { padding: calc(var(--header) + 24px) 0 0; }
 .hero-grid {
-  /* The right column is wider than the composition, which is centred in it, so the name
-     sits in from the edge while the raised rule still runs to the page's right edge, in
-     line with the project images. */
   --g: clamp(40px, 4.5vw, 72px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
-  /* Row 2 is only as tall as the work heading, so the step stays shallow; row 1 takes
-     the rest of the intro's height and the composition sits at its bottom. */
-  grid-template-rows: 1fr auto;
   column-gap: var(--g);
+  border-bottom: 1px solid var(--text);
 }
-.hero-left { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; margin-left: calc(var(--g) / -2); padding-left: calc(var(--g) / 2); border-bottom: 1px solid var(--text); }
+.hero-left { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .hero-frame { container-type: inline-size; width: 365px; }
 /* Cut the frame's empty overhang at the page edge so it never adds sideways scroll. */
 .hero-left { overflow-x: clip; }
@@ -198,20 +188,8 @@ a:hover .arrow-down { transform: translateY(3px); }
   grid-column: 1;
   grid-row: 1;
   align-self: end;
-  padding: 8px 0 28px;
+  padding: 8px 0 26px;
 }
-/* Left of the step, level with "things I've made": the study details, sitting on the
-   lower part of the rule. */
-.hero-facts-row {
-  grid-column: 1;
-  grid-row: 2;
-  margin-right: calc(var(--g) / -2);
-  padding: 4px calc(var(--g) / 2) 6px 0;
-  border-bottom: 1px solid var(--text);
-}
-.hero-facts-row > * { max-width: 36rem; }
-/* The intro block is centred in the space right of the step, so it sits balanced between
-   the drop and the right edge instead of crowding the name. */
 .hero-intro > * { max-width: 36rem; }
 .hero-intro { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; letter-spacing: -0.005em; }
 .hero-hello {
@@ -223,11 +201,9 @@ a:hover .arrow-down { transform: translateY(3px); }
   font-family: var(--display);
 }
 .hero-intro > p + p { margin-top: 14px; }
-.hero-intro p a, .chapter-text > p a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.hero-facts { font-size: 14px; line-height: 1.45; }
-.hero-facts > div { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 10px 0; }
-.hero-facts > div + div { border-top: 1px solid var(--rule); }
-.hero-facts dt { color: var(--muted); }
+.hero-intro > p a, .chapter-text > p a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hero-facts { margin-top: 20px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.hero-facts a { color: var(--text); white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* Section labels */
 .section-title {
@@ -241,29 +217,14 @@ a:hover .arrow-down { transform: translateY(3px); }
 /* Work: a heading, then a two-column grid of projects. Every card has the same
    order (image, number + category, title, summary, status, link), so the grid stays
    scannable as more projects are added. */
-.work { padding: 56px 0 56px; }
-.work-lead {
-  grid-column: 2;
-  grid-row: 2;
-  /* Centre the heading vertically between the raised rule and the lower one. */
-  display: flex;
-  align-items: center;
-  margin-left: calc(var(--g) / -2);
-  padding: 18px 0 18px calc(var(--g) / 2);
-  border-left: 1px solid var(--text);
-}
+.work { padding: 26px 0 56px; }
 /* The lead-in to the projects: second only to the name. */
-.work-lead h2 {
-  /* Same box as the frame above, so the text centres under the torso (the hoodie's
-     centre sits at ~48.5% of the 365px frame). */
-  width: 354px;
-  margin-left: calc((100% - 365px) / 2);
-  text-align: center;
+.work-title {
+  margin-bottom: 26px;
   font-family: var(--display);
-  font-size: clamp(34px, 2.9vw, 42px);
+  font-size: clamp(38px, 3.3vw, 46px);
   line-height: 1.05;
-  white-space: nowrap;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   font-weight: 700;
 }
 /* Arrow sized to the letters: from cap height down to the baseline. */
@@ -283,7 +244,7 @@ a:hover .arrow-down { transform: translateY(3px); }
 }
 .entry-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1em; }
 .entry-media { position: relative; display: block; overflow: hidden; background: var(--placeholder); }
-.slides img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.slides img, .slides video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .slides { display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .slides::-webkit-scrollbar { display: none; }
 .slides > * { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -292,7 +253,9 @@ a:hover .arrow-down { transform: translateY(3px); }
 .exploded canvas { position: absolute; inset: 0; height: 100%; }
 .slides .exploded { overflow: hidden; }
 .slides .exploded canvas { object-fit: cover; }
-.slide { background: var(--placeholder); }
+.slide { overflow: hidden; background: var(--placeholder); }
+/* Trims the hairline the video encoder leaves at the frame edge. */
+.slide video { transform: scale(1.015); }
 /* What the picture is, and the controls to move through them. */
 .slide-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 .slide-caption a { text-decoration: underline; text-underline-offset: 3px; }
@@ -501,6 +464,8 @@ button.contact-email:focus-visible { outline: 2px solid currentColor; outline-of
 .bullets li { position: relative; max-width: 62ch; padding-left: 18px; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .bullets li + li { margin-top: 8px; }
 .bullets li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 7px; height: 1px; background: var(--text); }
+.bullets cite { display: block; font-style: normal; font-size: 14px; }
+.bullets cite a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .bullets strong { color: var(--text); font-weight: 600; }
 
 .in-progress {
@@ -547,6 +512,8 @@ p, dd, figcaption, .bullets li { text-wrap: pretty; }
   .contact-links a { padding: 13px 0; }
   .back-link { padding: 14px 0; }
   .cta { padding: 12px 0; }
+  .bullets cite a, .hero-facts a { display: inline-block; padding: 12px 0; }
+  .hero-facts a { margin: -12px 0; }
   .next-project a { padding: 8px 0; }
   button.figure-zoom-link { display: inline-block; padding: 8px 0; margin: -8px 0; }
 }
@@ -554,9 +521,8 @@ p, dd, figcaption, .bullets li { text-wrap: pretty; }
 /* Tablet: keep the hero side by side, with equal columns */
 @media (max-width: 900px) {
   .hero { padding-top: calc(var(--header) + 32px); }
-  .hero-grid { --g: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .hero-frame { width: 84%; }
-  .work-lead h2 { width: 97%; margin-left: 0; }
+  .hero-grid { --g: 32px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .hero-frame { width: 92%; }
   .hero-hello { font-size: 36px; }
   .hero-intro { font-size: 16.5px; }
 
@@ -574,16 +540,12 @@ p, dd, figcaption, .bullets li { text-wrap: pretty; }
 
 /* Small tablets and phones: hero stacks, composition first */
 @media (max-width: 700px) {
-  /* No room for the step: composition, intro, then the work heading, stacked. */
-  .hero-grid { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 36px; }
-  .hero-left, .hero-intro, .hero-facts-row, .work-lead { grid-column: 1; grid-row: auto; margin: 0; }
-  .hero-facts-row { padding: 0; border-bottom: 0; border-top: 1px solid var(--rule); }
-  .hero-left { padding-left: 0; }
+  .hero-grid { grid-template-columns: 1fr; row-gap: 28px; border-bottom: 0; }
+  .hero-left, .hero-intro { grid-column: 1; grid-row: auto; }
+  .hero-left { border-bottom: 1px solid var(--text); }
   .hero-frame { width: min(84%, 365px); }
   .hero-intro { padding: 0; }
-  .work-lead { display: block; padding: 40px 0 0; border-left: 0; }
-  .work-lead h2 { width: auto; text-align: left; }
-  .work { padding-top: 40px; }
+  .work { padding-top: 32px; }
   .entries { grid-template-columns: 1fr; row-gap: 56px; }
   .entry-summary { font-size: 16px; }
   .hero-intro { max-width: 36rem; font-size: 17px; }
@@ -601,25 +563,18 @@ p, dd, figcaption, .bullets li { text-wrap: pretty; }
      intro reads as a single comfortable column. */
   .hero { padding-top: calc(var(--header) + 20px); }
   .hero-grid { row-gap: 20px; }
-  .wide-facts { display: none !important; }
   .hero-frame { width: 78%; }
   .hero-hello { margin-bottom: 12px; font-size: 34px; }
   .hero-intro { font-size: 16.5px; line-height: 1.55; }
   .hero-intro > p + p { margin-top: 12px; }
-  .hero-facts-row { border-top: 1px solid var(--rule); }
   .hero-facts { font-size: 13.5px; }
-  .hero-facts > div { grid-template-columns: 72px 1fr; gap: 12px; padding: 9px 0; }
-
-  /* The step, scaled down: a corner of the ink rule (across, then down) frames the
-     work heading, echoing the stepped line on larger screens. */
-  .work-lead { margin-top: 4px; padding: 14px 0 0 14px; border-top: 1px solid var(--text); border-left: 1px solid var(--text); }
-  .work-lead h2 { font-size: 33px; }
-  .work { padding: 20px 0 40px; }
+  .work-title { margin-bottom: 18px; font-size: 34px; }
+  .work { padding: 24px 0 40px; }
 
   /* Project cards: compact, one clear block each, separated by a hairline. */
   .entries { row-gap: 0; }
   .entry + .entry { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--rule); }
-  .slides img { aspect-ratio: 3 / 2; }
+  .slides img, .slides video { aspect-ratio: 3 / 2; }
   .entry-meta { margin-top: 4px; gap: 10px; }
   .entry-category { font-size: 10.5px; letter-spacing: 0.06em; }
   .entry-title { margin-top: 8px; font-size: 30px; }

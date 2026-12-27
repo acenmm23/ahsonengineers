@@ -797,12 +797,12 @@ export function LittlefolioPage() {
 
       <Figure
         className="figure-lead"
-        image={media.littlefolioScreens}
+        image={media.littlefolioDevices}
         zoomable
         sizes="(max-width: 900px) 100vw, 1320px"
-        alt="Five Littlefolio App Store screens: today's attendance, a monthly bill, a parent signing out a child, billing from paper sheets, and assistant accounts"
-        label="App Store screens"
-        caption="Attendance, bills, parent signatures, billing from paper sheets and assistant accounts. The names are sample data."
+        alt="Littlefolio on three devices: yearly reports on a laptop, today's attendance on an iPad and November billing on an iPhone"
+        label="Web, iPad and iPhone"
+        caption="Mockup devices, real app. The daycare and its numbers are made up."
         eager
       />
 
@@ -828,7 +828,20 @@ export function LittlefolioPage() {
         </p>
       </Chapter>
 
-      <Chapter stage="What it does" title="From sign-in to a finished bill">
+      <Chapter
+        stage="What it does"
+        title="From sign-in to a finished bill"
+        media={
+          <Figure
+            image={media.littlefolioScreens}
+            zoomable
+            sizes="(max-width: 900px) 100vw, 880px"
+            alt="Five Littlefolio App Store screens: today's attendance, a monthly bill, a parent signing out a child, billing from paper sheets, and assistant accounts"
+            label="App Store screens"
+            caption="The artwork I made for the App Store. The names are sample data."
+          />
+        }
+      >
         <ul className="bullets">
           <li><strong>Attendance:</strong> parents sign children in and out on the device, and missed times can be fixed later.</li>
           <li><strong>Billing:</strong> attendance becomes a bill, with custom rates, overtime and billing periods for each family.</li>
@@ -953,11 +966,11 @@ export function SeymourPage() {
           The Seymour Center is a marine science center on the coast in Santa Cruz. For my senior
           capstone, our team is designing two hands-on exhibits for its visitors. One lets people make a
           storm and protect a beach from it. The other shows how groundwater moves. I manage the project
-          across both exhibits and own the electrical and water systems that they run on.
+          across both exhibits and own the power, plumbing and filtration that they share.
         </p>
         <Facts items={[
           ['For', 'Seymour Marine Discovery Center, UC Santa Cruz'],
-          ['My role', 'Project management, electrical systems, power distribution, water systems, and integration across both exhibits'],
+          ['My role', 'Project management, including stakeholder communication and the budget, plus the shared power, plumbing and filtration for both exhibits'],
           ['Status', 'In development, 2026–2027. The concept and success criteria are drafted; nothing has been built or tested yet.'],
         ]} />
       </ProjectHead>
@@ -974,14 +987,26 @@ export function SeymourPage() {
 
       <Chapter stage="Research" title="Turning the science into something you can touch">
         <p>
-          A reef protects a beach by breaking waves before they arrive. Groundwater moves slowly
-          through sand and rock where nobody can see it. The hard part is showing each idea to
-          someone who walks up, plays for a minute and moves on.
+          Each exhibit starts from a published study. The hard part is showing its idea to someone who
+          walks up, plays for a minute and moves on. So we start with the one thing a visitor should
+          notice, and work out what they need to turn, press or see for that to happen.
         </p>
-        <p>
-          So we start with the one thing a visitor should notice, and then work out what they need to
-          turn, press or see for that to happen.
-        </p>
+        <ul className="bullets research">
+          <li>
+            <strong>Reefs:</strong> a 2014 review found that coral reefs cut wave energy by 97% on
+            average, most of it at the reef crest. In our tank the visitor controls the height of the reef,
+            and a sensor on each side shows how much it takes out. It is there to show the effect, not to
+            reproduce the number.
+            <cite><a href={links.reefPaper} target="_blank" rel="noreferrer">Ferrario et al., Nature Communications, 2014 <Arrow /></a></cite>
+          </li>
+          <li>
+            <strong>Groundwater:</strong> a 2023 study looked at a program in the Pajaro Valley, just down the
+            coast, that gives landowners rebates for getting stormwater back into the ground. The
+            aquifer exhibit is about the part nobody gets to see: what happens to water once it is down
+            there.
+            <cite><a href={links.rechargePaper} target="_blank" rel="noreferrer">Bruce et al., Nature Water, 2023 <Arrow /></a></cite>
+          </li>
+        </ul>
       </Chapter>
 
       <Chapter
@@ -1061,8 +1086,9 @@ export function SeymourPage() {
       <Chapter stage="Project management" title="Keeping two exhibits on one plan">
         <p>
           The two exhibits share a bench, a power supply and a water system, so a change on one side
-          can break the other. I coordinate the two teams, set the requirements for the shared
-          systems, track deliverables, and define how we will prove each part works.
+          can break the other. I coordinate the two teams, keep the center up to date, look after the
+          budget, set the requirements for the shared systems, and define how we will prove each part
+          works.
         </p>
       </Chapter>
 

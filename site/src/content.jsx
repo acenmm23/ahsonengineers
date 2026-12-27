@@ -12,6 +12,8 @@ export const links = {
   littlefolioAppStore: 'https://apps.apple.com/us/app/littlefolio-daycare-app/id6807577244',
   ccBySa: 'https://creativecommons.org/licenses/by-sa/2.0/',
   flux: 'https://www.flux.ai',
+  reefPaper: 'https://doi.org/10.1038/ncomms4794',
+  rechargePaper: 'https://doi.org/10.1038/s44221-023-00141-1',
   // No phone number in this version. Anything left null is not rendered.
   resume: '/Ahson-Momin-Resume.pdf',
 }
@@ -37,12 +39,16 @@ export const media = {
   solderSide: photo('ece118-solder-side', [1400, 800], 1400, 933),
   // ECE 118 final project; originals in media-originals/robot/.
   robotField: photo('robot-field', [1600, 800], 1600, 900),
+  robotClip: { src: '/media/robot-opponent-poster.jpg', width: 1280, height: 720 },
   robotDrivetrain: photo('robot-drivetrain', [1600, 800], 1600, 1259),
   robotFeed: photo('robot-feed', [1600, 800], 1600, 1794),
   robotSolenoid: photo('robot-solenoid', [1600, 800], 1600, 1356),
   // Littlefolio's own App Store artwork, set side by side. The names in it are sample data.
   littlefolioCard: photo('littlefolio-card', [1280, 760], 1280, 800),
   littlefolioScreens: photo('littlefolio-screens', [2000, 1000], 2000, 892),
+  // Littlefolio site ribbons and device cutouts, plus a Gemini laptop with the real web app on its
+  // display. Built by media-originals/littlefolio/devices.html.
+  littlefolioDevices: photo('littlefolio-devices', [1920, 960], 1920, 1200),
   littlefolioWeb: photo('littlefolio-web', [1600, 800], 1600, 1000),
   // Building: Ken Chan. Coast: Smart Destinations. Both CC BY-SA 2.0 on Wikimedia Commons;
   // credit them wherever they appear.
@@ -88,7 +94,8 @@ export const portrait = {
 
 // Selected Work, in display order. Adding a project = adding an entry here plus its
 // page in ProjectPages.jsx and an HTML entry under site/projects/. Each slide has a short
-// caption that says what it is (render, prototype, concept). `frames` plays the exploded view.
+// caption that says what it is (render, prototype, concept). `frames` plays the exploded view;
+// `clip` plays a silent video.
 export const projects = [
   {
     slug: 'betterkey',
@@ -111,7 +118,7 @@ export const projects = [
   {
     slug: 'rf-pcb',
     href: '/projects/rf-pcb/',
-    title: 'BetterKey Wireless Electronics',
+    title: 'theBetterKey — Wireless Electronics',
     category: 'PCB Design & RF Systems',
     disciplines: ['KiCad', '2.4 GHz Radio', 'Power & Motor Drive'],
     summary:
@@ -127,11 +134,11 @@ export const projects = [
   {
     slug: 'seymour',
     href: '/projects/seymour/',
-    title: 'Seymour Marine Discovery Center',
-    category: 'Exhibit Design & Systems Engineering · Senior Capstone',
-    disciplines: ['Project Management', 'Electrical Systems', 'System Integration'],
+    title: 'Seymour Marine Discovery Center — Exhibit Engineering',
+    category: 'Project Management & Electrical Systems · Senior Capstone',
+    disciplines: ['Power Distribution', 'Plumbing & Filtration', 'System Integration'],
     summary:
-      'Two hands-on exhibits for a real marine science center: one about protecting a coast from waves, one about groundwater. I manage the project and own the power, water and integration that both run on.',
+      'Two hands-on exhibits for a real marine science center, one about how reefs protect a coast and one about groundwater. I manage the project and own the power, plumbing and filtration that both exhibits share.',
     status: 'In development, 2026–2027. Concept stage; nothing is built yet.',
     slides: [
       { image: media.seymourBuilding, caption: <>The Seymour Center · photo: Ken Chan, <a href={links.ccBySa} target="_blank" rel="noreferrer">CC BY-SA 2.0</a>, cropped</> },
@@ -153,6 +160,7 @@ export const projects = [
     site: { label: 'mylittlefolio.com', href: links.littlefolio },
     appStore: links.littlefolioAppStore,
     slides: [
+      { image: media.littlefolioDevices, caption: 'Web, iPad and iPhone · real screens, sample data' },
       { image: media.littlefolioCard, caption: 'iPhone app · sample data' },
       { image: media.littlefolioWeb, caption: 'Web app · sample data' },
     ],
@@ -168,6 +176,7 @@ export const projects = [
     status: 'Finished December 2026; passed its autonomous performance test.',
     slides: [
       { image: media.robotField, caption: 'On the field, loaded' },
+      { image: media.robotClip, clip: '/media/robot-opponent-short.mp4', caption: 'Firing at its opponent · video' },
       { image: media.robotFeed, caption: 'Ball feed, during assembly' },
       { image: media.robotSolenoid, caption: 'Solenoid gate' },
     ],

@@ -41,9 +41,7 @@ function Hero() {
         </filter>
       </svg>
 
-      {/* Wide screens: the ink rule steps. It runs under the portrait on the left, drops
-          down at the column gap, and continues under the intro on the right. The work
-          heading sits in the space beneath the raised part. */}
+      {/* The intro and the portrait stand on one ink rule; the work starts right below it. */}
       <div className="hero-grid">
         <div className="hero-left">
           <div className="hero-frame">
@@ -72,33 +70,26 @@ function Hero() {
         <div className="hero-intro" id="about">
           <p className="hero-hello">hey!</p>
           <p>
-            I tend to notice the little workarounds people get used to and wonder if there's a better
-            way.
+            When I see a problem I think I can solve, I have a hard time leaving it alone.
           </p>
           <p>
-            Clicking my car key at my front door led to{' '}
-            <a href={links.betterkey} target="_blank" rel="noreferrer">theBetterKey</a>. Watching my mom manage her
-            daycare paperwork led to Littlefolio. I like following those problems wherever the
-            solution leads, whether that's circuits, CAD, code, or something I haven't learned yet.
+            <a href={links.betterkey} target="_blank" rel="noreferrer">BetterKey</a> started when I caught
+            myself clicking my car key at my front door.{' '}
+            <a href={links.littlefolio} target="_blank" rel="noreferrer">Littlefolio</a> came from watching my
+            mom manage her daycare paperwork.
           </p>
-        </div>
-
-        {/* Sits right of the step, on the lower rule, level with "things I've made". */}
-        <div className="hero-facts-row">
-          <dl className="hero-facts">
-            <div><dt>Studying</dt><dd>Electrical Engineering, UC Santa Cruz · June 2027</dd></div>
-            <div><dt>Open to</dt><dd>Full-time engineering roles from June 2027</dd></div>
-            <div className="wide-facts"><dt>Résumé</dt><dd><a href={links.resume} target="_blank" rel="noreferrer">View PDF</a></dd></div>
-          </dl>
-        </div>
-
-        <div className="work-lead" id="work">
-          <h2 id="work-title">
-            things i've made
-            <svg className="work-arrow" viewBox="0 0 16 36" aria-hidden="true">
-              <path d="M8 0v34M1.5 27.5 8 34l6.5-6.5" fill="none" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </h2>
+          <p>
+            I like turning those ideas into real things, even when it means teaching myself an entirely
+            new skill along the way.
+          </p>
+          <div className="hero-facts">
+            <p>Electrical Engineering, UC Santa Cruz · June 2027</p>
+            <p>
+              Open to full-time engineering roles
+              <span aria-hidden="true"> · </span>
+              <a href={links.resume} target="_blank" rel="noreferrer">Résumé <Arrow /></a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -111,6 +102,25 @@ function Hero() {
 const FIRST_MS = 700
 const SLIDE_MS = 2600
 const EXPLODE_MS = 4200
+const CLIP_MS = 7000
+
+// A short silent clip. It only downloads and plays while its slide is showing.
+function ClipSlide({ clip, image, open, load }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (open && load && !still) {
+      v.currentTime = 0
+      v.play().catch(() => {})
+    } else v.pause()
+  }, [open, load])
+  return (
+    <video ref={ref} muted loop playsInline disablePictureInPicture preload="none" poster={image.src} width={image.width} height={image.height}>
+      <source src={clip} type="video/mp4" />
+    </video>
+  )
+}
 
 function Slides({ project, active }) {
   const { slides, href } = project
@@ -139,7 +149,7 @@ function Slides({ project, active }) {
 
   useEffect(() => {
     if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const wait = index === 0 ? FIRST_MS : slides[index].frames ? EXPLODE_MS : SLIDE_MS
+    const wait = index === 0 ? FIRST_MS : slides[index].frames ? EXPLODE_MS : slides[index].clip ? CLIP_MS : SLIDE_MS
     const timer = setTimeout(() => go((index + 1) % count), wait)
     return () => clearTimeout(timer)
   }, [auto, index, count, slides])
@@ -162,6 +172,8 @@ function Slides({ project, active }) {
             <div key={s.image.src} className="slide">
               {i > 0 && !seen ? null : s.frames
                 ? <Exploded view={s.frames} open={i === index} load={active || touched} />
+                : s.clip
+                ? <ClipSlide clip={s.clip} image={s.image} open={i === index} load={active || touched} />
                 : <Photo image={s.image} alt="" sizes="(max-width: 700px) 62vw, 640px" className={s.contain ? 'is-contain' : undefined} />}
             </div>
           ))}
@@ -217,7 +229,13 @@ function Entry({ project, index }) {
 
 function Work() {
   return (
-    <section className="work shell" aria-labelledby="work-title">
+    <section className="work shell" id="work" aria-labelledby="work-title">
+      <h2 id="work-title" className="work-title">
+        things i've made
+        <svg className="work-arrow" viewBox="0 0 16 36" aria-hidden="true">
+          <path d="M8 0v34M1.5 27.5 8 34l6.5-6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </h2>
       <ol className="entries">
         {projects.map((p, i) => <Entry key={p.slug} project={p} index={i} />)}
       </ol>
