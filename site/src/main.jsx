@@ -1,5 +1,6 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import Home from './Home.jsx'
 import { BetterKeyPage, RfPcbPage, RobotPage, Ece118Page, LittlefolioPage, SeymourPage, DevicesPage } from './ProjectPages.jsx'
 import './styles.css'
@@ -11,5 +12,6 @@ const Page = pages[document.body.dataset.page] ?? Home
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <Page />
+    <Analytics />
   </React.StrictMode>
 )
