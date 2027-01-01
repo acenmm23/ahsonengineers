@@ -790,7 +790,7 @@ export function LittlefolioPage() {
           ['For', 'Home daycares, usually one provider and maybe an assistant'],
           ['My part', 'All of it: design, code, launch, pricing and outreach'],
           ['Built with', 'SwiftUI for iPhone and iPad, Next.js for the web, Supabase behind both'],
-          ['Price', 'First month free, then $14.99 a month with everything included'],
+          ['Price', 'First month free, then $14.99 a month. Three tiers are in design.'],
           ['Status', 'On the App Store since December 2026, and live on the web. Early days for customers.'],
         ]} />
       </ProjectHead>
@@ -919,11 +919,14 @@ export function LittlefolioPage() {
         </p>
       </Chapter>
 
-      <Chapter stage="Price" title="One price, because it's one person">
+      <Chapter stage="Price" title="One price to start, three tiers next">
         <p>
-          There is one plan: the first month free, then $14.99 a month with every feature. The person
-          choosing it is usually also the one cooking lunch, so I didn't want them working out which tier
-          they need.
+          I launched with one plan: the first month free, then $14.99 a month with every feature. The
+          person choosing it is usually also the one cooking lunch, so I wanted signing up to be simple.
+        </p>
+        <p>
+          I'm now designing three tiers. They aren't live yet, so today it is still the one plan. The
+          hard part is keeping the choice just as easy to make.
         </p>
       </Chapter>
 
